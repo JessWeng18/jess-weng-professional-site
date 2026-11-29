@@ -8,12 +8,12 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Bebas+Neue&display=swap">
 <style>
 /* Experiment 3: a movie. One scrolling page of framed "scenes" (film frames with sprocket holes), each with its own backdrop.
    Credits at the end, and the internships as an optional post-credits scene. */
 :root{--paper:#F6F1E7;--ink:#2B2420;--ink-soft:#6E6156;--film:#1C1916;--cream:#FBF7EE;--red:#8E2B2B;--gold:#D9B45A;
-  --f-title:"Bebas Neue",Impact,sans-serif;--f-mono:"Courier Prime","Courier New",monospace;--f-body:"EB Garamond",Georgia,serif}
+  --f-title:"EB Garamond",Georgia,serif;--f-mono:"Courier Prime","Courier New",monospace;--f-body:"EB Garamond",Georgia,serif}
 *{box-sizing:border-box}
 
 /* laptops: each scene settles neatly in the middle of the screen. phones just scroll freely */
@@ -34,37 +34,38 @@ img{max-width:100%}
 .scene::before{top:7px}.scene::after{bottom:7px}
 .screen{position:relative;min-height:min(78vh,640px);margin:0 10px;border-radius:3px;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,5vw,64px)}
 .slate{position:absolute;right:14px;top:10px;z-index:2;font:700 11px var(--f-mono);letter-spacing:.18em;text-transform:uppercase;opacity:.65}
-.h{font:400 clamp(40px,7vw,76px)/.95 var(--f-title);letter-spacing:.03em;margin:0 0 .3em;text-align:center}
-.cap{font:400 13px var(--f-mono);letter-spacing:.2em;text-transform:uppercase;text-align:center;margin:0 0 1rem;opacity:.75}
+.h{font:500 clamp(40px,7vw,76px)/1 var(--f-body);letter-spacing:0;margin:0 0 .3em;text-align:center}
+.cap{font:400 26px/1.3 var(--f-mono);letter-spacing:.16em;text-transform:uppercase;text-align:center;margin:0 0 1.4rem;opacity:.8}
+@media (max-width:759px){.cap{font-size:18px;letter-spacing:.12em}}
 
 /* 01 title card */
 /* 01 title card: the cutout (with its marker outline) on a dark stage, the name beside it */
-.s-title .screen{background:radial-gradient(ellipse 45% 70% at 72% 60%,#3A2C22,transparent 70%),#1E1712;color:#FBF6EC;min-height:min(84vh,720px);justify-content:center;align-items:flex-start;text-align:left;padding-left:clamp(56px,10.5vw,128px)}
+.s-title .screen{background:#2E4536 url(photos/title-bg.jpg) center/cover;color:#FBF6EC;min-height:min(84vh,720px);justify-content:center;align-items:flex-start;text-align:left;padding-left:clamp(32px,5.5vw,68px)}
 .s-title .slate{color:#FBF6EC}
-.s-title h1{position:relative;z-index:1;font:400 clamp(108px,18vw,208px)/.88 var(--f-title);letter-spacing:.04em;margin:0}
-.s-title h1 span{display:block}
+.s-title h1{position:relative;z-index:1;font:400 clamp(118px,19.5vw,228px)/.88 var(--f-title);letter-spacing:.04em;margin:0}
+.s-title h1 .w{display:block;width:fit-content}
 .s-title .cut img{position:absolute;inset:0;width:100%;height:100%}
-/* the yellow outline "boils" gently: three hand-drawn takes swapped a few times a second */
+/* the sage outline "boils" gently: three hand-drawn takes swapped a few times a second */
 .s-title .cut .ol{opacity:0;animation:boil .66s steps(1) infinite}
 .s-title .cut .o0{animation-delay:0s}.s-title .cut .o1{animation-delay:-.22s}.s-title .cut .o2{animation-delay:-.44s}
 /* a handwritten "hi!" that writes itself in above her head every so often (timing set by script) */
-.s-title .cut .hi{position:absolute;left:62%;top:-14%;width:24%;height:auto;overflow:visible;opacity:0;transition:opacity .35s}
-.hi path{stroke:#F6D46E;stroke-width:4.6}
+.s-title .cut .hi{position:absolute;left:64%;top:-3%;width:11%;height:auto;overflow:visible;opacity:0;transition:opacity .35s}
+.hi path{stroke:#C1C4A4;stroke-width:4.6}
 .hi .ghost{stroke-width:2.2;opacity:.55}
 .hi .dot{stroke-width:7}
-.hi .spark{stroke-width:3;opacity:.85}
+.hi .spark{stroke-width:2.6;opacity:1}
 .s-title .cut .hi.say{opacity:1;transition:none;animation:hi-pop .45s cubic-bezier(.3,1.6,.5,1)}
 .s-title .cut .hi.say.bye{opacity:0;transition:opacity .45s}
 @keyframes hi-pop{from{opacity:0;transform:translateY(10px) scale(.6) rotate(8deg)}}
 @keyframes boil{0%{opacity:1}33.3%,100%{opacity:0}}
-.s-title .cut{position:absolute;right:3%;bottom:0;height:min(74%,calc(50vw * 1156 / 1191));aspect-ratio:1191/1156;max-width:50%;filter:drop-shadow(0 10px 24px rgb(0 0 0/.35))}
+.s-title .cut{position:absolute;right:3%;bottom:-11%;height:min(74%,calc(50vw * 1156 / 1191));aspect-ratio:1191/1156;max-width:50%;filter:drop-shadow(0 10px 24px rgb(0 0 0/.35))}
 @media (max-width:759px){
-  .s-title .cut .hi{left:73%;top:2%}
+  .s-title .cut .hi{left:66%;top:1%;width:10%}
   .s-title .cut{filter:none}
   .scene{opacity:1;transform:none;transition:none}
   .s-title .screen{align-items:center;text-align:center;justify-content:flex-start;padding:134px 20px 0;min-height:0}
-  .s-title h1{font-size:clamp(76px,23vw,112px)}
-  .s-title .cut{position:relative;left:auto;right:auto;bottom:auto;transform:none;height:auto;width:90%;max-width:none;margin-top:64px}
+  .s-title h1{font-size:clamp(88px,27vw,132px)}
+  .s-title .cut{position:relative;left:auto;right:auto;bottom:auto;transform:none;height:auto;width:90%;max-width:none;margin-top:64px;margin-bottom:-17%}
   .screen{min-height:0}
 }
 .cat .tail{transform-box:view-box;transform-origin:44px 82px;animation:tail 3.6s ease-in-out infinite}
@@ -74,85 +75,97 @@ img{max-width:100%}
 .s-origin .screen{background:linear-gradient(90deg,transparent 0 31%,rgb(255 255 255/.06) 31.2%,transparent 31.4%),linear-gradient(90deg,transparent 0 72%,rgb(0 0 0/.12) 72.1%,transparent 72.3%),radial-gradient(ellipse at center,#5A4632,#2E241B 85%);color:#F1E6D0}
 .cards2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;max-width:760px;margin:1rem auto 0;width:100%}
 .intertitle{padding:34px 20px;text-align:center;background:#0E0C0A;border:2px solid #CDBB98;outline:1px solid #CDBB98;outline-offset:-9px;border-radius:2px}
-.intertitle b{display:block;font:400 34px/1 var(--f-title);letter-spacing:.05em;color:#F3EAD6}
+.intertitle b{display:block;font:500 34px/1.1 var(--f-body);letter-spacing:0;color:#F3EAD6}
 .intertitle span{display:block;margin-top:.5rem;font:italic 400 19px var(--f-body);color:#CDBB98}
 
 /* 03 the lead role: a clapperboard */
-.s-role .screen{background:#E8E2D6;align-items:center}
-.clap{width:min(100%,620px);background:#1E1E1E;color:#F2F0EA;border-radius:6px;box-shadow:0 12px 24px rgb(0 0 0/.25)}
-.clap{position:relative;cursor:pointer;margin-top:34px}
+.s-role .screen{background:#B4C6D2 url(photos/bg-roseblue.jpg?v=2) center/cover;align-items:center;padding-bottom:150px}
+.clap{width:min(100%,880px);background:#1E1E1E;color:#F2F0EA;border-radius:6px;box-shadow:0 12px 24px rgb(0 0 0/.25)}
+.clap{position:relative;cursor:pointer;margin-top:42px}
+@media (min-width:760px){.s-role .screen{padding-top:44px;padding-bottom:200px}}
+.s-role .ripple{position:absolute;z-index:0;width:0;height:0;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;
+  border:2.5px solid rgb(255 255 255/.85);box-shadow:0 0 22px rgb(255 255 255/.45),inset 0 0 22px rgb(255 255 255/.3);opacity:0;animation:ripple 1.7s cubic-bezier(.2,.6,.35,1) forwards}
+@keyframes ripple{0%{width:0;height:0;opacity:.9}100%{width:1500px;height:1500px;opacity:0;border-width:1px}}
 /* the clapper arm is hinged on the left and rests shut; hover (or tap) opens it and snaps it shut once, like "cut!" */
-.clap .stick{position:absolute;left:0;right:0;top:-34px;height:32px;border-radius:5px 5px 0 0;background:repeating-linear-gradient(-55deg,#F2F0EA 0 26px,#1E1E1E 26px 52px);border:2px solid #1E1E1E;
+.clap .stick{position:absolute;left:0;right:0;top:-42px;height:40px;border-radius:5px 5px 0 0;background:repeating-linear-gradient(-55deg,#F2F0EA 0 26px,#1E1E1E 26px 52px);border:2px solid #1E1E1E;
   transform-origin:6px 100%;transform:rotate(0);box-shadow:0 6px 10px rgb(0 0 0/.18)}
 .clap .stick::before{content:"";position:absolute;left:-2px;bottom:-9px;width:14px;height:14px;border-radius:50%;background:#B9B4AA;border:3px solid #1E1E1E}
-.clap .base{height:28px;border-radius:6px 6px 0 0;background:repeating-linear-gradient(55deg,#F2F0EA 0 26px,#1E1E1E 26px 52px);border-bottom:3px solid #F2F0EA}
+.clap .base{height:34px;border-radius:6px 6px 0 0;background:repeating-linear-gradient(55deg,#F2F0EA 0 26px,#1E1E1E 26px 52px);border-bottom:3px solid #F2F0EA}
 .clap.snap .stick{animation:clap-snap .8s ease-in-out}
 .clap.snap{animation:clap-jolt .8s ease-out}
 @keyframes clap-snap{0%{transform:rotate(0)}45%{transform:rotate(-16deg);animation-timing-function:cubic-bezier(.6,0,1,.6)}62%{transform:rotate(1.5deg)}70%,100%{transform:rotate(0)}}
-/* the bird that flies out of the clapper on each snap */
-.clap .bird{position:absolute;left:calc(100% - 38px);top:-34px;width:44px;pointer-events:none;z-index:3;opacity:0;
-  offset-path:path("M0 0C30 -50 60 -70 105 -100S260 -260 760 -820");offset-rotate:0deg;offset-distance:0%;
-  animation:bird-path 2.2s cubic-bezier(.4,.05,.7,.9) .5s forwards,bird-fade 2.2s linear .5s forwards}
-.clap .bird img{display:block;width:100%;height:auto;transform-origin:50% 60%;animation:bird-flap .26s ease-in-out .5s 10 alternate}
-@keyframes bird-path{from{offset-distance:0%;transform:scale(.45) rotate(-12deg)}18%{transform:scale(1) rotate(-6deg)}to{offset-distance:100%;transform:scale(1.05) rotate(-14deg)}}
-@keyframes bird-fade{0%{opacity:0}8%,100%{opacity:1}}
-@keyframes bird-flap{from{transform:scaleY(1) skewX(0)}to{transform:scaleY(.72) skewX(-6deg)}}
 @keyframes clap-jolt{0%,61%{transform:none}65%{transform:translateY(3px) rotate(.4deg)}72%{transform:translateY(-1px)}80%,100%{transform:none}}
 .clap .rows{display:grid;grid-template-columns:1fr 1fr;font:400 13px var(--f-mono);letter-spacing:.12em;text-transform:uppercase}
-.clap .rows div{padding:12px 16px;border-bottom:1px solid #555;border-right:1px solid #555}
+.clap .rows div{padding:16px 22px;border-bottom:1px solid #555;border-right:1px solid #555}
 .clap .rows div:nth-child(2n){border-right:0}
 .clap .rows .full{grid-column:1/-1;border-right:0}
-.clap .rows small{display:block;font-size:10px;opacity:.55;margin-bottom:3px}
-.clap .rows strong{font:400 28px/1 var(--f-title);letter-spacing:.05em}
-.clap p{margin:0;padding:16px;font:400 17px/1.55 var(--f-body);color:#D8D4CA}
+.clap .rows .prod{position:relative;padding-left:82px}
+.lc-chalk{position:absolute;left:18px;top:50%;width:48px;height:48px;transform:translateY(-50%) rotate(-4deg);overflow:visible}
+.lc-boil{filter:url(#sk-c1);animation:skboil .9s infinite}
+@media (max-width:759px){.clap .rows .prod{padding-left:54px}.lc-chalk{left:12px;width:32px;height:32px}}
+@media (prefers-reduced-motion:reduce){.lc-boil{animation:none}}
+.clap .rows .full strong{line-height:1.3}
+.clap .rows small{display:block;font-size:12px;opacity:.55;margin-bottom:4px}
+.clap .rows strong{font:500 24px/1.3 var(--f-body);letter-spacing:0;text-transform:none}
+.clap p{margin:0;padding:18px 22px 20px;font:500 24px/1.4 var(--f-body);color:#F2F0EA}
 
-/* 04 now playing: course posters on a velvet curtain */
-.s-courses .screen{color:#F6E7C8;background:
-  linear-gradient(transparent 60%,rgb(0 0 0/.45)),
-  repeating-linear-gradient(90deg,#0B1424 0,#17263F 22px,#2A3D5E 34px,#1C2D49 46px,#0F1A2E 64px,#0B1424 70px),#111D33}
-.s-courses .screen::before{content:"";position:absolute;left:0;right:0;top:0;height:64px;z-index:1;pointer-events:none;
-  background:radial-gradient(ellipse 50px 26px at 50% 0,#26385A 70%,#111D33 98%,transparent 100%) 0 30px/100px 34px repeat-x,linear-gradient(#111D33,#1A2A45) 0 0/100% 34px no-repeat;filter:drop-shadow(0 6px 6px rgb(0 0 0/.4))}
-.s-courses .screen::after{content:"";position:absolute;inset:0;background:rgb(0 0 0/.35);pointer-events:none}
-.posters{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:56px;margin-top:40px}
-.lit{position:relative}
-.lit .spot{position:absolute;left:50%;bottom:-40px;width:420px;height:calc(100% + 520px);transform:translateX(-50%);clip-path:polygon(44% 0,56% 0,100% 100%,0 100%);
-  background:linear-gradient(rgb(255 238 205/.38),rgb(255 238 205/.14) 75%,rgb(255 238 205/.05));filter:blur(5px);pointer-events:none}
-.lit::after{content:"";position:absolute;left:50%;bottom:-46px;width:380px;height:60px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgb(255 232 190/.35),transparent 70%);pointer-events:none}
-.poster{position:relative;z-index:1;box-shadow:0 0 50px rgb(255 228 180/.22),0 14px 28px rgb(0 0 0/.45)!important}
-.poster{width:262px;aspect-ratio:2/3;display:flex;flex-direction:column;justify-content:space-between;padding:40px 30px 34px;text-decoration:none;color:#fff;border-radius:3px;box-shadow:0 14px 28px rgb(0 0 0/.45);transition:transform .25s}
-.poster:hover{transform:translateY(-4px)}
-.poster small.desc{font:400 15px/1.35 var(--f-body);letter-spacing:0;text-transform:none;opacity:.9}
-.poster small{font:400 10px var(--f-mono);letter-spacing:.2em;text-transform:uppercase;opacity:.85}
-.poster b{font:400 44px/.92 var(--f-title);letter-spacing:.03em}
-.poster em{font:400 11px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;font-style:normal;border-top:1px solid rgb(255 255 255/.5);padding-top:10px}
-.poster.p1,.poster.p2{background:#BFDDF3;color:#14304D;border-radius:1px;outline:1.5px solid #14304D;outline-offset:-10px}
-.poster.p1::before,.poster.p2::before{content:"";position:absolute;inset:16px;pointer-events:none;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4 1.5 9 12 14l10.5-5z' fill='%2314304D'/%3E%3Cpath d='M6 11.4v4.1c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.1L12 14.3z' fill='%2314304D'/%3E%3Cpath d='M21 9.6v5.2' stroke='%2314304D' stroke-width='1.2'/%3E%3Ccircle cx='21' cy='15.4' r='1.1' fill='%2314304D'/%3E%3C/svg%3E") top left/16px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4 1.5 9 12 14l10.5-5z' fill='%2314304D'/%3E%3Cpath d='M6 11.4v4.1c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.1L12 14.3z' fill='%2314304D'/%3E%3Cpath d='M21 9.6v5.2' stroke='%2314304D' stroke-width='1.2'/%3E%3Ccircle cx='21' cy='15.4' r='1.1' fill='%2314304D'/%3E%3C/svg%3E") top right/16px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4 1.5 9 12 14l10.5-5z' fill='%2314304D'/%3E%3Cpath d='M6 11.4v4.1c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.1L12 14.3z' fill='%2314304D'/%3E%3Cpath d='M21 9.6v5.2' stroke='%2314304D' stroke-width='1.2'/%3E%3Ccircle cx='21' cy='15.4' r='1.1' fill='%2314304D'/%3E%3C/svg%3E") bottom left/16px no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 4 1.5 9 12 14l10.5-5z' fill='%2314304D'/%3E%3Cpath d='M6 11.4v4.1c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.1L12 14.3z' fill='%2314304D'/%3E%3Cpath d='M21 9.6v5.2' stroke='%2314304D' stroke-width='1.2'/%3E%3Ccircle cx='21' cy='15.4' r='1.1' fill='%2314304D'/%3E%3C/svg%3E") bottom right/16px no-repeat;
-  -webkit-mask:linear-gradient(#000 0 0);background-color:transparent}
-.poster.p1 em,.poster.p2 em{border-top-color:rgb(20 48 77/.35)}
+
+/* 07 the video game: moonlit manor, menu like a title screen */
+.s-game .screen{background:#4A1422 url(photos/bg-oxblood.jpg?v=2) center/cover;color:#F3E6E0}
+.game{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5.4fr);gap:clamp(40px,7.5vw,110px);align-items:center}
+.game .cap{text-align:left}
+.game .h{text-align:left;margin:0}
+.game .sub{margin:.3rem 0 1rem;font:400 15px var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:#F29A6B}
+.game .blurb{margin:1.1rem 0 1.6rem;font:400 24px/1.45 var(--f-body);color:#D3CBE4}
+.game-menu{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.game-menu a{position:relative;padding-left:1.4em;font:700 17px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:#C9B2F2;text-decoration:none}
+.game-menu a::before{content:"\25B6";position:absolute;left:0;top:.1em;font-size:.8em;color:#E0A898;opacity:0}
+.game-menu li:first-child a::before{opacity:1;animation:blink 1s steps(1) infinite}
+.game-menu a:hover::before,.game-menu a:focus-visible::before{opacity:1}
+.game-menu a:hover{color:#E6DBFB}
+@keyframes blink{50%{opacity:0}}
+.monitor{padding:10px;border-radius:8px;background:#0C0A14;border:2px solid #8A6BD1;box-shadow:0 0 0 4px #0C0A14,0 0 34px rgb(150 110 240/.35),0 16px 30px rgb(0 0 0/.5)}
+.monitor .thumb,.monitor iframe{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;border-radius:3px;overflow:hidden;cursor:pointer;background:#222 center/cover}
+.monitor .thumb::after{content:"";position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;background:rgb(255 255 255/.88) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l9 5-9 5z' fill='%231C1916'/%3E%3C/svg%3E") center/30px no-repeat}
+@media (max-width:759px){.game{grid-template-columns:1fr}.game .cap,.game .h{text-align:center}.game-copy{text-align:center}.game-menu{justify-content:center}}
+@media (prefers-reduced-motion:reduce){.game-menu li:first-child a::before{animation:none}}
 
 /* 05 screenings: ticket stubs under marquee bulbs */
-.s-talks .screen{background:#1A2233;color:#F3EBD8}
-.tickets{display:grid;gap:14px;max-width:700px;margin:0 auto;width:100%}
+.s-talks .screen{background:#2C3A2C url(photos/bg-moss.jpg) center/cover;color:#F3EBD8}
+.tickets{display:grid;align-content:start;gap:14px;max-width:700px;margin:0 auto;width:100%;transform-origin:0 50%}
+.ticket[hidden]{display:none}
+/* more than four talks: a dog-eared corner flips to the next page of tickets */
+.flip{position:absolute;right:0;bottom:0;z-index:3;width:150px;height:110px;padding:0;border:0;background:none;cursor:pointer}
+.flip .ear{position:absolute;right:0;bottom:0;width:56px;height:56px;background:linear-gradient(135deg,#D9CDB4 0 50%,transparent 50%);box-shadow:-3px -3px 8px rgb(0 0 0/.35);clip-path:polygon(0 0,100% 0,0 100%);transform:rotate(180deg);transition:width .25s,height .25s}
+.flip:hover .ear,.flip:focus-visible .ear{width:72px;height:72px}
+.flip .lbl{position:absolute;right:66px;bottom:16px;white-space:nowrap;font:italic 500 22px var(--f-body);color:#F3EBD8;transition:transform .25s}
+.flip:hover .lbl{transform:translateX(-4px)}
+.tickets.turn{animation:pageturn .7s cubic-bezier(.45,0,.3,1)}
+@keyframes pageturn{0%{transform:perspective(1400px) rotateY(0)}48%{transform:perspective(1400px) rotateY(-88deg);opacity:.4}52%{transform:perspective(1400px) rotateY(-88deg);opacity:.4}100%{transform:perspective(1400px) rotateY(0)}}
 .ticket{position:relative;display:grid;grid-template-columns:96px 1fr;color:var(--ink);text-decoration:none;transition:transform .2s;perspective:900px}
 .ticket:hover{transform:translateX(4px)}
 .ticket .stub,.ticket .main{background:var(--cream);transition:transform .6s cubic-bezier(.5,0,.75,0),opacity .6s}
 .ticket .stub{display:grid;place-items:center;padding:12px 6px;border-radius:6px 0 0 6px;border-right:2px dashed #CDBFA8;font:700 10px/1.3 var(--f-mono);letter-spacing:.14em;text-transform:uppercase;text-align:center;color:var(--red);
   -webkit-mask:radial-gradient(circle at 100% 0,#0000 9px,#000 9.5px) top/100% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 9px,#000 9.5px) bottom/100% 51% no-repeat;
           mask:radial-gradient(circle at 100% 0,#0000 9px,#000 9.5px) top/100% 51% no-repeat,radial-gradient(circle at 100% 100%,#0000 9px,#000 9.5px) bottom/100% 51% no-repeat;transform-origin:100% 0}
-.ticket .stub b{display:block;font:400 30px/1 var(--f-title);letter-spacing:.02em;color:var(--ink)}
+.ticket .stub b{display:block;margin-top:2px;font:700 24px/1 var(--f-mono);letter-spacing:0;color:var(--ink)}
 .ticket .main{padding:14px 18px;border-radius:0 6px 6px 0;
   -webkit-mask:radial-gradient(circle at 0 0,#0000 9px,#000 9.5px) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 9px,#000 9.5px) bottom/100% 51% no-repeat;
           mask:radial-gradient(circle at 0 0,#0000 9px,#000 9.5px) top/100% 51% no-repeat,radial-gradient(circle at 0 100%,#0000 9px,#000 9.5px) bottom/100% 51% no-repeat}
 .ticket .main small{font:400 11px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft)}
-.ticket .main b{display:block;font:400 26px/1.05 var(--f-title);letter-spacing:.03em;margin-top:2px}
+.ticket .main b{display:block;font:500 25px/1.2 var(--f-body);letter-spacing:0;margin-top:2px}
 /* tearing: a small tug, then the stub rips off along the perforation and drops away */
+.ticket.pair .stub b{font-size:17px;white-space:nowrap}
+.ticket .parts{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:6px}
+@media (min-width:760px){.ticket .parts{flex-wrap:nowrap;white-space:nowrap}}
+.ticket .parts a{font:700 14px/1.4 var(--f-mono);letter-spacing:.03em;text-transform:uppercase;color:var(--red);text-decoration:none;border-bottom:1px solid transparent}
+.ticket .parts a:hover,.ticket .parts a:focus-visible{border-bottom-color:currentColor;outline:0}
 .ticket.tug .stub{transform:rotate(-4deg);transition:transform .18s ease-out}
 .ticket.torn .stub{transform:translate(-26px,70px) rotate(-24deg);opacity:0}
 .ticket.torn .main{transform:translateX(8px)}
 
 /* 06 shorts: a filmstrip of videos */
-.s-shorts .screen{background:#0F0E0D;color:#EDE6DA}
+.s-shorts .screen{background:#3A2619 url(photos/bg-chocolate.jpg?v=3) center/cover;color:#EDE6DA}
 .belt{overflow:hidden;margin-inline:calc(-1*clamp(28px,5vw,64px));-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .strip{display:flex;gap:16px;width:max-content;padding:6px 0 14px;animation:belt 60s linear infinite}
 .belt:hover .strip,.belt.stopped .strip{animation-play-state:paused}
@@ -175,7 +188,7 @@ img{max-width:100%}
 .clip p{margin:.6rem 0 0;font:400 15px/1.35 var(--f-mono)}
 
 /* 07 scripts: blog posts as screenplay pages */
-.s-blogs .screen{background:#D9D2C4}
+.s-blogs .screen{background:#EDE2CF url(photos/bg-caramel.jpg?v=8) center/cover}
 .pages{display:flex;flex-wrap:wrap;justify-content:center;gap:26px}
 .script{width:min(100%,330px);padding:28px 26px 24px;background:#FFFEFA;color:#222;font:400 14px/1.55 var(--f-mono);text-decoration:none;box-shadow:0 8px 18px rgb(0 0 0/.15);transition:transform .2s}
 .script:nth-child(2){transform:rotate(1.2deg)}.script:hover{transform:translateY(-4px)}
@@ -189,7 +202,7 @@ img{max-width:100%}
 .script:nth-child(2) .stamp{transform:rotate(7deg)}
 
 /* 08 behind the scenes: a contact sheet with grease-pencil marks */
-.s-bts .screen{background:#151413;color:#EDE6DA}
+.s-bts .screen{background:#2E3A46 url(photos/bg-denim.jpg) center/cover;color:#EDE6DA}
 .sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;max-width:900px;margin:0 auto;width:100%}
 .frame{position:relative;margin:0;background:#000;padding:8px 8px 26px}
 .frame img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
@@ -200,7 +213,7 @@ img{max-width:100%}
 /* 09 credits */
 .s-credits .screen{background:#000;color:#EEE;text-align:center;align-items:center}
 .credits{display:grid;gap:1.4rem;font:400 13px var(--f-mono);letter-spacing:.2em;text-transform:uppercase}
-.credits span{display:block;font:400 30px/1.1 var(--f-title);letter-spacing:.05em;text-transform:none;color:#fff}
+.credits span{display:block;font:500 30px/1.15 var(--f-body);letter-spacing:0;text-transform:none;color:#fff}
 .credits a{color:#fff}
 .thanks{margin-top:2.6rem;font:italic 400 22px var(--f-body);letter-spacing:0;text-transform:none;color:#CCC}
 .stay{margin-top:3rem;font:400 11px var(--f-mono);letter-spacing:.24em;color:#888;text-decoration:none}
@@ -211,14 +224,14 @@ img{max-width:100%}
 .roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
 .roles div{padding:16px;border:1px solid #4A443C;border-radius:3px}
 .roles small{font:400 10px var(--f-mono);letter-spacing:.16em;text-transform:uppercase;color:#B9AE98}
-.roles b{display:block;margin:.3rem 0 .2rem;font:400 24px/1.05 var(--f-title);letter-spacing:.03em}
+.roles b{display:block;margin:.3rem 0 .2rem;font:500 23px/1.2 var(--f-body);letter-spacing:0}
 .roles i{font-style:normal;color:#C9BFAD;font-size:16px}
 .roles .via{display:block;margin-top:.3rem;font:400 11px var(--f-mono);letter-spacing:.06em;font-style:normal;color:#9F9584}
 footer{padding:10px 0 60px;text-align:center;font:400 11px var(--f-mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft)}
 
 
 /* blooper reel: one take at a time on a projector screen */
-.s-bloop .screen{background:radial-gradient(ellipse at 50% 40%,#2A2622,#0B0A09 75%);color:#EDE6DA;align-items:center}
+.s-bloop .screen{background:#2C3A2C url(photos/bg-moss.jpg) center/cover;color:#EDE6DA;align-items:center}
 .reel{position:relative;width:min(100%,460px,58vh);aspect-ratio:1;display:grid}
 .take{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0;border:0;background:none;cursor:pointer;opacity:0;transform:scale(.97);transition:opacity .5s,transform .5s;pointer-events:none}
 .take.on{opacity:1;transform:none;pointer-events:auto}
@@ -243,28 +256,26 @@ footer{padding:10px 0 60px;text-align:center;font:400 11px var(--f-mono);letter-
 .reel-nav button{width:36px;height:36px;border:1px solid #C9BFAD;border-radius:50%;background:none;color:#EDE6DA;cursor:pointer;font-size:12px}
 /* bear + lion: walk in, high-five in the middle, walk back out (14s loop) */
 @property --stride{syntax:"<angle>";inherits:true;initial-value:0deg}
-.critters{position:absolute;left:24px;right:24px;bottom:14px;height:62px;pointer-events:none;--bear-home:calc(33% - 36px);--lion-home:calc(67% - 48px);
+.critters{position:absolute;left:24px;right:24px;bottom:14px;height:93px;pointer-events:none;--bear-home:calc(34% - 54px);--lion-home:calc(66% - 72px);
   --bear:#7A5438;--bear-light:#C9A27E;--bear-dark:#3A271B;--lion:#C9964F;--lion-light:#EBCD97;--mane:#8A5A2B}
 .critters::after{content:"";position:absolute;left:0;right:0;bottom:-2px;border-bottom:2px dashed rgb(74 54 40/.22)}
 .critters svg{display:block;width:100%;height:100%;overflow:visible}
 .critters .leg{transform-box:fill-box;transform-origin:50% 0;animation:c-stride .3s ease-in-out infinite alternate}
 .critters .leg.b{animation-delay:-.3s}
 @keyframes c-stride{from{transform:rotate(calc(var(--stride) * -1))}to{transform:rotate(var(--stride))}}
-.critters .bear{position:absolute;bottom:0;width:72px;height:51px;animation:bear-walk 26s ease-in-out infinite,c-legs 26s linear infinite}
-.critters .bear svg{animation:bear-face 26s ease-in-out infinite}
-.critters .lion{position:absolute;bottom:0;width:84px;height:57px;animation:lion-walk 26s ease-in-out infinite,l-legs 26s linear infinite}
-.critters .lion svg{animation:lion-face 26s ease-in-out infinite}
-.critters .bear .five{transform-box:view-box;transform-origin:34.5px 24px;animation:bear-paw 26s ease-in-out infinite}
+.critters .bear{position:absolute;bottom:0;width:108px;height:77px;animation:bear-walk 26s ease-in-out infinite,c-legs 26s linear infinite}
+.critters .bear svg{transform:none}
+.critters .lion{position:absolute;bottom:0;width:126px;height:86px;animation:lion-walk 26s ease-in-out infinite,l-legs 26s linear infinite}
+.critters .lion svg{transform:scaleX(-1)}
+.critters .bear .five{transform-box:view-box;transform-origin:30.5px 24px;animation:bear-paw 26s ease-in-out infinite}
 .critters .lion .five{transform-box:view-box;transform-origin:36.5px 26px;animation:lion-paw 26s ease-in-out infinite}
 .critters .tail{transform-box:view-box;transform-origin:9px 20px;animation:c-tail 1.6s ease-in-out infinite alternate}
 @keyframes c-tail{from{transform:rotate(-8deg)}to{transform:rotate(10deg)}}
 /* each starts a third of the way in from its side, strolls to the middle, high-fives, strolls back */
-@keyframes bear-walk{0%,10%{left:var(--bear-home)}24%,40%{left:calc(50% - 82px)}54%,100%{left:var(--bear-home)}}
-@keyframes lion-walk{0%,12%{left:var(--lion-home)}25%,43%{left:calc(50% + 8px)}57%,100%{left:var(--lion-home)}}
-@keyframes bear-face{0%,40%{transform:scaleX(1)}42.5%,54%{transform:scaleX(-1)}56.5%,62%{transform:scaleX(1)}64%,67.5%{transform:scaleX(-1)}69.5%,100%{transform:scaleX(1)}}
-@keyframes lion-face{0%,41%{transform:scaleX(-1)}43.5%,57%{transform:scaleX(1)}59.5%,88%{transform:scaleX(-1)}90%,93%{transform:scaleX(1)}95%,100%{transform:scaleX(-1)}}
-@keyframes c-legs{0%,9.8%{--stride:0deg}10%,23.8%{--stride:16deg}24%,40%{--stride:0deg}40.2%,53.8%{--stride:16deg}54%,100%{--stride:0deg}}
-@keyframes l-legs{0%,11.8%{--stride:0deg}12%,24.8%{--stride:16deg}25%,43%{--stride:0deg}43.2%,56.8%{--stride:16deg}57%,100%{--stride:0deg}}
+@keyframes bear-walk{0%,10%{left:var(--bear-home)}24%,40%{left:calc(50% - 123px)}54%,66%{left:var(--bear-home)}70.5%,74%{left:calc(var(--bear-home) - 24px)}79%,100%{left:var(--bear-home)}}
+@keyframes lion-walk{0%,12%{left:var(--lion-home)}25%,43%{left:calc(50% + 12px)}57%,84%{left:var(--lion-home)}88.5%,91%{left:calc(var(--lion-home) + 24px)}96%,100%{left:var(--lion-home)}}
+@keyframes c-legs{0%,9.8%{--stride:0deg}10%,23.8%{--stride:16deg}24%,40%{--stride:0deg}40.2%,53.8%{--stride:16deg}54%,66%{--stride:0deg}66.2%,70.3%{--stride:16deg}70.5%,74%{--stride:0deg}74.2%,78.8%{--stride:16deg}79%,100%{--stride:0deg}}
+@keyframes l-legs{0%,11.8%{--stride:0deg}12%,24.8%{--stride:16deg}25%,43%{--stride:0deg}43.2%,56.8%{--stride:16deg}57%,84%{--stride:0deg}84.2%,88.3%{--stride:16deg}88.5%,91%{--stride:0deg}91.2%,95.8%{--stride:16deg}96%,100%{--stride:0deg}}
 /* the bear waves (twice a loop); both lift a paw for the high-five */
 @keyframes bear-paw{0%,3%{transform:rotate(0)}4.5%{transform:rotate(-130deg)}5.5%{transform:rotate(-95deg)}6.5%{transform:rotate(-135deg)}7.5%{transform:rotate(-95deg)}8.5%{transform:rotate(-135deg)}9.5%{transform:rotate(-110deg)}10.5%,25%{transform:rotate(0)}28%{transform:rotate(-112deg)}30.5%{transform:rotate(-96deg)}32%,36%{transform:rotate(-104deg)}39%,77%{transform:rotate(0)}78.5%{transform:rotate(-130deg)}79.5%{transform:rotate(-95deg)}80.5%{transform:rotate(-135deg)}81.5%{transform:rotate(-95deg)}82.5%{transform:rotate(-135deg)}83.5%{transform:rotate(-110deg)}84.5%,100%{transform:rotate(0)}}
 @keyframes lion-paw{0%,25%{transform:rotate(0)}28%{transform:rotate(-112deg)}30.5%{transform:rotate(-96deg)}32%,36%{transform:rotate(-104deg)}39%,100%{transform:rotate(0)}}
@@ -275,25 +286,40 @@ footer{padding:10px 0 60px;text-align:center;font:400 11px var(--f-mono);letter-
 /* the lion roars once a loop, well away from the bear's waves */
 .critters .l-head{transform-box:view-box;transform-origin:38px 20px;animation:l-lift 26s ease-in-out infinite}
 .critters .jaw{transform-box:view-box;transform-origin:44px 18px;animation:l-jaw 26s ease-in-out infinite}
+/* when it roars its eyes go ^^, so it reads as friendly */
+.critters .lion .happy{opacity:0;animation:l-happy 26s ease-in-out infinite}
+.critters .lion .eye{animation:l-eye 26s ease-in-out infinite}
+/* the bear smiles with its eyes while it waves */
+.critters .bear .happy{opacity:0;animation:b-happy 26s ease-in-out infinite}
+.critters .bear .eye{animation:b-eye 26s ease-in-out infinite}
+@keyframes b-happy{0%,3.5%{opacity:0}4.5%,9.5%{opacity:1}10.5%,100%{opacity:0}}
+@keyframes b-eye{0%,3.5%{opacity:1}4.5%,9.5%{opacity:0}10.5%,100%{opacity:1}}
+@keyframes mb-happy{0%,7%{opacity:0}8%,17%{opacity:1}18.5%,100%{opacity:0}}
+@keyframes mb-eye{0%,7%{opacity:1}8%,17%{opacity:0}18.5%,100%{opacity:1}}
+.critters .eye{transform-box:fill-box;transform-origin:center}
+/* the clapper's snap makes them both jump */
+.critters.jump .bear>svg{animation:hop .55s cubic-bezier(.3,.7,.4,1)}
+.critters.jump .lion>svg{animation:hop .55s cubic-bezier(.3,.7,.4,1) .07s}
+@keyframes hop{0%,100%{translate:0 0}35%{translate:0 -16px}62%{translate:0 0}78%{translate:0 -4px}}
+@keyframes l-happy{0%,64.5%{opacity:0}65.5%,69.5%{opacity:1}70.5%,100%{opacity:0}}
+@keyframes l-eye{0%,64.5%{opacity:1}65.5%,69.5%{opacity:0}70.5%,100%{opacity:1}}
+@keyframes m-happy{0%,46.5%{opacity:0}47.5%,55.5%{opacity:1}56.5%,100%{opacity:0}}
+@keyframes m-eye{0%,46.5%{opacity:1}47.5%,55.5%{opacity:0}56.5%,100%{opacity:1}}
 @keyframes l-lift{0%,63%{transform:rotate(0)}65%,70%{transform:rotate(-12deg)}72%,100%{transform:rotate(0)}}
 @keyframes l-jaw{0%,63.5%{transform:rotate(0)}65.5%,69.5%{transform:rotate(32deg)}71.5%,100%{transform:rotate(0)}}
-.critters .roar{position:absolute;left:-46px;top:-4px;font:400 15px var(--f-title);letter-spacing:.06em;color:#8A5A2B;opacity:0;animation:l-roar 26s ease-out infinite}
+.critters .roar{position:absolute;left:-74px;top:-6px;font:700 17px var(--f-mono);letter-spacing:.04em;color:#8A5A2B;opacity:0;animation:l-roar 26s ease-out infinite}
 @keyframes l-roar{0%,64%{opacity:0;transform:translateY(4px) scale(.7) rotate(-6deg)}65.5%,70%{opacity:1;transform:translateY(-4px) scale(1) rotate(-6deg)}72%,100%{opacity:0;transform:translateY(-8px) scale(.9) rotate(-6deg)}}
 /* each one carries a little flag; the lettering counter-flips so it always reads the right way round */
-.critters .ft{font:400 5.4px var(--f-title);letter-spacing:.06em;text-anchor:middle}
+.critters .ft{font:700 4.3px var(--f-mono);letter-spacing:.02em;text-anchor:middle}
 .critters .bear .ft{fill:#F3E9D8}
 .critters .lion .ft{fill:#1D3557}
-.critters .bear .plain{animation:bear-plain 26s step-end infinite}.critters .bear .mirror{animation:bear-mirror 26s step-end infinite}
-.critters .lion .plain{animation:lion-plain 26s step-end infinite}.critters .lion .mirror{animation:lion-mirror 26s step-end infinite}
-@keyframes bear-plain{0%{opacity:1}41.25%{opacity:0}55.25%{opacity:1}63%{opacity:0}68.5%{opacity:1}}
-@keyframes bear-mirror{0%{opacity:0}41.25%{opacity:1}55.25%{opacity:0}63%{opacity:1}68.5%{opacity:0}}
-@keyframes lion-plain{0%{opacity:0}42.25%{opacity:1}58.25%{opacity:0}89%{opacity:1}94%{opacity:0}}
-@keyframes lion-mirror{0%{opacity:1}42.25%{opacity:0}58.25%{opacity:1}89%{opacity:0}94%{opacity:1}}
+.critters .bear .mirror{opacity:0}
+.critters .lion .plain{opacity:0}
 .critters .cloth{transform-box:fill-box;transform-origin:0 50%;animation:c-wave 1.1s ease-in-out infinite alternate}
 @keyframes c-wave{from{transform:skewY(-4deg) scaleX(.97)}to{transform:skewY(3deg) scaleX(1)}}
 /* a little burst where the paws meet */
-.critters .slap{position:absolute;left:calc(50% - 2px);bottom:40px;width:4px;height:4px}
-.critters .slap i{position:absolute;left:0;top:0;width:2.5px;height:10px;border-radius:2px;background:#C98A2E;transform-origin:50% 100%;opacity:0;animation:c-slap 26s ease-out infinite}
+.critters .slap{position:absolute;left:calc(50% - 2px);bottom:60px;width:4px;height:4px}
+.critters .slap i{position:absolute;left:0;top:0;width:3.5px;height:15px;border-radius:2px;background:#C98A2E;transform-origin:50% 100%;opacity:0;animation:c-slap 26s ease-out infinite}
 .critters .slap i:nth-child(1){--r:-70deg}.critters .slap i:nth-child(2){--r:-35deg}.critters .slap i:nth-child(3){--r:0deg}.critters .slap i:nth-child(4){--r:35deg}.critters .slap i:nth-child(5){--r:70deg}
 @keyframes c-slap{0%,29.8%{opacity:0;transform:rotate(var(--r)) translateY(-6px) scaleY(.4)}30.6%{opacity:1;transform:rotate(var(--r)) translateY(-12px) scaleY(1)}33%,100%{opacity:0;transform:rotate(var(--r)) translateY(-22px) scaleY(.6)}}
 @keyframes m-wave{0%,6%{transform:rotate(0)}8%{transform:rotate(-130deg)}10%{transform:rotate(-95deg)}12%{transform:rotate(-135deg)}14%{transform:rotate(-95deg)}16%{transform:rotate(-130deg)}19%,100%{transform:rotate(0)}}
@@ -304,8 +330,8 @@ footer{padding:10px 0 60px;text-align:center;font:400 11px var(--f-mono);letter-
 @keyframes m-roar{0%,45%{opacity:0;transform:translateY(4px) scale(.7) rotate(-6deg)}47.5%,56%{opacity:1;transform:translateY(-4px) scale(1) rotate(-6deg)}59%,100%{opacity:0;transform:translateY(-8px) scale(.9) rotate(-6deg)}}
 @media (max-width:600px){
   .scene{margin-bottom:28px}
-  .s-role .screen{padding-bottom:136px}  /* room for the animals and their flags under the clapper */
-  .critters{left:10px;right:10px;--bear-home:6%;--lion-home:calc(94% - 84px)}
+  .s-role .screen{padding-bottom:180px}  /* room for the animals and their flags under the clapper */
+  .critters{left:10px;right:10px;--bear-home:6%;--lion-home:calc(96% - 126px)}
   .critters .bear,.critters .lion{left:auto;animation:none}
   .critters .bear{left:var(--bear-home)}.critters .lion{left:var(--lion-home)}
   .critters .bear svg{animation:none}.critters .lion svg{animation:none;transform:scaleX(-1)}
@@ -313,17 +339,20 @@ footer{padding:10px 0 60px;text-align:center;font:400 11px var(--f-mono);letter-
   .critters .bear .plain,.critters .bear .mirror,.critters .lion .plain,.critters .lion .mirror{animation:none}
   .critters .bear .mirror,.critters .lion .plain{opacity:0}
   .critters .bear .five{animation:m-wave 18s ease-in-out infinite}
+  .critters .bear .happy{animation:mb-happy 18s ease-in-out infinite}.critters .bear .eye{animation:mb-eye 18s ease-in-out infinite}
   .critters .bear .rear{animation:m-sit 18s ease-in-out infinite}
   .critters .b-head{transform-box:view-box;transform-origin:34px 15px;animation:m-b-head 18s ease-in-out infinite}
   .critters .l-head{animation:m-l-head 18s ease-in-out infinite}
   .critters .jaw{animation:m-jaw 18s ease-in-out infinite}
+  .critters .lion .happy{animation:m-happy 18s ease-in-out infinite}.critters .lion .eye{animation:m-eye 18s ease-in-out infinite}
   .critters .roar{animation:m-roar 18s ease-out infinite}
   .screen{min-height:0;padding-block:56px}
   #room svg.cam{width:92vw;bottom:10%}
-  .s-courses .screen{padding-top:80px}
-  .posters{gap:40px;margin-top:10px}
-  .lit .spot{width:300px;height:calc(100% + 140px)}
-  .clap .rows strong{font-size:20px}
+  .clap .rows strong{font-size:19px}
+  .clap p{font-size:19px;padding:14px 16px}
+  .clap .rows div{padding:12px 16px}
+  .clap .rows small{font-size:10px}
+  .clap .rows .full strong{font-size:min(19px,4.9vw)}
   .ticket{grid-template-columns:78px 1fr}
 }
 @media (prefers-reduced-motion:reduce){.clap.snap,.clap.snap .stick{animation:none}.critters *{animation:none!important}.critters .bear{left:var(--bear-home)}.critters .lion{left:var(--lion-home)}.critters .lion svg{transform:scaleX(-1)}.critters .bear .mirror,.critters .lion .plain{opacity:0}.s-title .cut .hi.say{animation:none}.s-title .cut .ol{animation:none}.s-title .cut .o0{opacity:1}.bars .snow{animation:none}.bars.off{animation:none;opacity:0}.strip{animation:none}.belt{overflow-x:auto}.scene{opacity:1;transform:none;transition:none}.cat .tail{animation:none}html{scroll-behavior:auto}}
@@ -344,7 +373,22 @@ svg.cam .tag{fill:#F1E6D0;opacity:.45}
 @keyframes pulse{0%,100%{fill:#6E2422;filter:none}50%{fill:#FF4A3D;filter:drop-shadow(0 0 4px #FF3B30) drop-shadow(0 0 10px rgb(255 59 48/.6))}}
 #room.rolling .rec{fill:#FF3B30;animation:none;filter:drop-shadow(0 0 5px #FF3B30)}
 
-#room .beam,#room .pool{transition:opacity .25s}
+/* the light's pull cord: sways a little, yanks down when pulled, then the beam squeezes shut to the middle */
+.cord{position:absolute;top:0;left:calc(50% - 12px);width:120px;height:min(44vh,330px);transform-origin:30px 0;animation:sway 4s ease-in-out infinite;overflow:visible}
+.cord .pull-lbl{stroke:#F1E6D0;stroke-width:2.3;opacity:.9}
+@keyframes sway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+#room:hover .cord{animation-duration:1.6s}
+#room.pulled .cord{animation:yank .9s ease-in-out forwards}
+#room.pulled .cord .pull-lbl{opacity:0;transition:opacity .2s}
+@keyframes yank{0%{transform:none}38%{transform:translateY(64px)}60%{transform:translateY(-14px)}78%{transform:translateY(6px)}90%{transform:translateY(-2px)}100%{transform:none}}
+#room .beam,#room .pool{transition:opacity .25s,transform .5s cubic-bezier(.6,0,.85,.35)}
+/* only what the spotlight touches can be seen; when the light closes, the dark closes in with it */
+.inbeam{position:absolute;inset:0;--mw:min(70vw,620px);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='.9'/%3E%3C/filter%3E%3Cg filter='url(%23b)' fill='%23fff'%3E%3Cpath d='M43 0H57L101 88H-1Z'/%3E%3Cellipse cx='50' cy='88.5' rx='52' ry='6.5'/%3E%3C/g%3E%3C/svg%3E") 50% -5vh/var(--mw) 105vh no-repeat,linear-gradient(rgb(0 0 0/.07),rgb(0 0 0/.07));
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cfilter id='b'%3E%3CfeGaussianBlur stdDeviation='.9'/%3E%3C/filter%3E%3Cg filter='url(%23b)' fill='%23fff'%3E%3Cpath d='M43 0H57L101 88H-1Z'/%3E%3Cellipse cx='50' cy='88.5' rx='52' ry='6.5'/%3E%3C/g%3E%3C/svg%3E") 50% -5vh/var(--mw) 105vh no-repeat,linear-gradient(rgb(0 0 0/.07),rgb(0 0 0/.07));
+  transition:-webkit-mask-size .5s cubic-bezier(.6,0,.85,.35),mask-size .5s cubic-bezier(.6,0,.85,.35)}
+#room.closing .inbeam{-webkit-mask-size:0 105vh,auto;mask-size:0 105vh,auto}
+#room.closing .beam,#room.closing .pool{transform:translateX(-50%) scaleX(0)}
 #room.dark .beam,#room.dark .pool{opacity:0;animation:none}
 #room::after{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity .45s;pointer-events:none}
 #room.dark::after{opacity:.9}
@@ -369,20 +413,65 @@ svg.cam{transition:transform 1.2s cubic-bezier(.5,0,.2,1),filter .6s}
 .menu-inner h1{font:400 clamp(56px,12vw,120px)/.9 var(--f-title);letter-spacing:.05em;margin:0 0 .25em}
 .menu-inner .quote{font:italic 400 clamp(17px,2.2vw,21px)/1.45 var(--f-body);color:#C9D2DA;margin:0 0 2.2rem}
 .menu-list{list-style:none;margin:0;padding:0;display:grid;gap:.35rem}
-.menu-list a,.menu-list button{text-decoration:none;position:relative;font:400 clamp(24px,4vw,34px)/1.15 var(--f-title);letter-spacing:.08em;color:rgb(255 255 255/.6);background:none;border:0;padding:.1em 1.2em;cursor:pointer;transition:color .2s}
+.menu-list a,.menu-list button{text-decoration:none;position:relative;font:500 clamp(22px,3.4vw,30px)/1.3 var(--f-body);letter-spacing:0;color:rgb(255 255 255/.6);background:none;border:0;padding:.1em 1.2em;cursor:pointer;transition:color .2s}
 .menu-list a::before,.menu-list button::before{content:"\25B6";position:absolute;left:0;top:50%;font-size:.5em;transform:translateY(-50%);opacity:0;color:#FF3B30;transition:opacity .2s}
 .menu-list a:hover,.menu-list a:focus-visible,.menu-list button:hover,.menu-list button:focus-visible{color:#fff;outline:0}
 .menu-list a:hover::before,.menu-list a:focus-visible::before,.menu-list button:hover::before,.menu-list button:focus-visible::before{opacity:1}
 
 body.intro{overflow:hidden}
 #film{padding-top:40px}
-@media (prefers-reduced-motion:reduce){#room,#menu,svg.cam{transition:none}.beam,.rec,.rec-osd i{animation:none}}
+@media (prefers-reduced-motion:reduce){#room,#menu,svg.cam{transition:none}.beam,.rec,.rec-osd i,.cord{animation:none!important}}
+
+/* sketch layer: hand-drawn doodles + outlines that "boil" by swapping between three wobble filters */
+.s-title{--sk:#EADFC4}.s-role{--sk:#5A4E44}.s-talks{--sk:#F3EBD8}.s-shorts{--sk:#EDE6DA}.s-blogs{--sk:#3A3430}.s-game{--sk:#EBD3C8}.s-bloop{--sk:#E9DFCC}.s-bts{--sk:#E2D3A6}.s-post{--sk:#CFC4B2}
+.dd,.sk-frame{position:absolute;z-index:1;pointer-events:none;overflow:visible;fill:none;stroke:var(--sk,#EDE6DA);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;filter:url(#sk-c1);animation:skboil .9s infinite}
+.dd{opacity:.7}
+.sk-frame{z-index:2;stroke-width:2.4}
+/* faded campus sketches behind the animals: Brown on the bear's side, Columbia on the lion's */
+.s-role .campus{z-index:0;bottom:14px;width:min(16%,185px);opacity:.5;stroke-width:1.7}
+.s-role .brown-hall{left:5%;stroke:#6B4630}
+.s-role .columbia-hall{right:5%;stroke:#2E5B87}
+.dd.star{opacity:1;stroke-width:2}
+.s-shorts .dd.star{stroke:#A98263}
+.dd .ht{stroke-width:1.2;opacity:.65}
+.dd text{fill:var(--sk,#EDE6DA);stroke:none;font:italic 500 23px var(--f-body)}
+.s-role :is(.dd,.sk-frame),.s-blogs :is(.dd,.sk-frame){filter:url(#sk-p1);animation-name:skboilp}
+@keyframes skboil{0%{filter:url(#sk-c1)}33%{filter:url(#sk-c2)}66%{filter:url(#sk-c3)}}
+@keyframes skboilp{0%{filter:url(#sk-p1)}33%{filter:url(#sk-p2)}66%{filter:url(#sk-p3)}}
+.boil-off :is(.dd,.sk-frame){animation:none}
+@media (min-width:760px){.s-title h1{transform:translate(clamp(24px,5vw,72px),-58px)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* the J's cap stroke runs both ways, and "Weng" is tipped back level (the font drifts downhill) */
+h1 .j{position:relative;display:inline-block}
+h1 .j::after{display:none;content:"";position:absolute;left:46%;top:.05em;width:.4em;height:.1em;border-radius:.05em;background:currentColor;transform:rotate(-5deg)}
+h1 .w{display:inline-block}
+.s-title h1,.menu-inner h1{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.04em;text-transform:uppercase;filter:url(#sk-wob)}  /* movie-poster caps, gently hand-drawn */
+.menu-inner h1{filter:url(#sk-wob-sm);letter-spacing:.07em}
+.pixt svg{display:block;width:min(100%,460px);height:auto;color:#F3E6E0}
+@media (max-width:759px){.pixt svg{margin:0 auto;width:min(100%,330px)}}
+.s-game .dd{opacity:.85}
+.s-game .ghost g{animation:float 3.6s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}.s-game .castle{opacity:.85}
+.s-game .monitor{position:relative;border:0;border-radius:0;box-shadow:none;background:none;padding:14px;--sk:#C9B2F2}
+.s-game .monitor .thumb,.s-game .monitor iframe{border-radius:0}
+.s-game .note{right:0;top:-46px;width:170px;opacity:1;--sk:#E9EED7}
+.s-game .note text{font-size:22px}
+.script{box-shadow:none}
+@media (max-width:759px){.dd.lg{display:none}.s-game .dd{display:none}.dd,.sk-frame{animation:none}}
+@media (prefers-reduced-motion:reduce){.dd,.sk-frame,.s-game .ghost g{animation:none}}
 </style>
 </head>
 <body class="intro">
+<svg class="sk-defs" width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="sk-c1" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.6" result="d"/></filter><filter id="sk-c2" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="7" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.6" result="d"/></filter><filter id="sk-c3" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="11" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.6" result="d"/></filter><filter id="sk-p1" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="3" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.4" result="d"/></filter><filter id="sk-p2" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="7" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.4" result="d"/></filter><filter id="sk-p3" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="11" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="1.4" result="d"/></filter><filter id="sk-wob" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="1" seed="4" result="n"/><feDisplacementMap in="SourceAlpha" in2="n" scale="5" xChannelSelector="R" yChannelSelector="G" result="w"/><feMorphology in="w" operator="dilate" radius="2" result="thick"/><feGaussianBlur in="thick" stdDeviation="3.2" result="soft"/><feComponentTransfer in="soft" result="round"><feFuncA type="linear" slope="8" intercept="-3.6"/></feComponentTransfer><feFlood flood-color="#F0E2C4"/><feComposite in2="round" operator="in"/></filter><filter id="sk-wob-sm" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="1" seed="4" result="n"/><feDisplacementMap in="SourceAlpha" in2="n" scale="3" xChannelSelector="R" yChannelSelector="G" result="w"/><feMorphology in="w" operator="dilate" radius=".5" result="thick"/><feGaussianBlur in="thick" stdDeviation="1.4" result="soft"/><feComponentTransfer in="soft" result="round"><feFuncA type="linear" slope="8" intercept="-3.6"/></feComponentTransfer><feFlood flood-color="#F0E2C4"/><feComposite in2="round" operator="in"/></filter><filter id="sk-ink" x="-3%" y="-3%" width="106%" height="106%"><feGaussianBlur in="SourceGraphic" stdDeviation="3.2" result="bl"/><feComponentTransfer in="bl" result="round"><feFuncA type="linear" slope="5" intercept="-2"/></feComponentTransfer><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="6" result="n"/><feDisplacementMap in="round" in2="n" scale="0" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".28" numOctaves="1" seed="11" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -16 13.4" result="holes"/><feComposite in="d" in2="holes" operator="in"/></filter><filter id="sk-rough" x="-3%" y="-3%" width="106%" height="106%"><feMorphology in="SourceGraphic" operator="dilate" radius="1.8" result="m"/><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="1" seed="3" result="n"/><feDisplacementMap in="m" in2="n" scale="3.5"/></filter><filter id="sk-w" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="8"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter><filter id="sk-t" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".04" numOctaves="2" seed="5" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="2.2" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="2" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -1.7 1.6" result="grain"/><feComposite in="d" in2="grain" operator="in"/></filter></svg>
 <!-- opening: a dim room, one spotlight, a camcorder. Click anywhere to roll. -->
 <section id="room" aria-label="Jess Weng">
   <div class="beam"></div><div class="pool"></div>
+  <div class="inbeam">
+  <svg class="cord" viewBox="0 0 120 330" aria-hidden="true"><g class="ink" filter="url(#wob)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M30 -260C29 -120 31 -20 30 60C28 120 32 180 30 254"/>
+    <path d="M24 256Q30 249 36 256L35 280Q30 287 25 280Z"/>
+    <path class="thin" d="M27 262v12"/>
+      </g><defs><filter id="chalk-pull" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="5" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="2.4" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="2" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.75" result="grain"/><feComposite in="d" in2="grain" operator="in"/></filter></defs><g class="pull-lbl" transform="translate(-20 302) rotate(-4) skewX(-8) scale(1.45)" filter="url(#chalk-pull)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 10V27M0 13C2 9 9 9 9 15C9 21 2 21 0 17"/><path d="M14 10V17C14 21 20 21 21.5 16M21.5 10V20"/><path d="M27 3V20"/><path d="M32 3V20"/><path d="M44 20V10M44 13C45 9 50 9 50 13V20M50 13C51 9 56 9 56 13V20"/><path d="M61 15H69C69 10 62 9 61 14C60 20 66 21 69 18"/></g></svg>
   <svg class="cam" viewBox="60 60 300 240" role="img" aria-label="A doodle of a camcorder on a tripod under a spotlight">
     <defs><filter id="wob" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="3"><animate id="boil" attributeName="seed" values="3;7;11;5" dur=".42s" calcMode="discrete" repeatCount="indefinite"/></feTurbulence><feDisplacementMap in="SourceGraphic" scale="4.2"/></filter></defs>
     <g class="ink" filter="url(#wob)" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -411,38 +500,39 @@ body.intro{overflow:hidden}
     <circle class="rec" cx="288" cy="121" r="4.4"/>
     <text x="162" y="166" class="tag" font-family="Courier Prime,monospace" font-size="9" letter-spacing="1">JW-CAM</text>
   </svg>
+  </div>
 </section>
 
 <main id="film">
 <section class="scene s-title" aria-label="Title">
   <div class="screen">
     <span class="slate">Scene 01</span>
-    <h1>Jess <span>Weng</span></h1>
-    <div class="cut" role="img" aria-label="Jess Weng"><img class="ol o0" src="photos/jess-outline-0.png" alt=""><img class="ol o1" src="photos/jess-outline-1.png" alt=""><img class="ol o2" src="photos/jess-outline-2.png" alt=""><img class="me" src="photos/jess-cutout-base.png" alt=""><svg class="hi" viewBox="0 0 110 80" aria-hidden="true"><defs><filter id="chalk" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="5" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="3.4" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="2" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.75" result="grain"/><feComposite in="d" in2="grain" operator="in"/></filter></defs><g filter="url(#chalk)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path pathLength="1" style="--d:0.00s;--t:0.55s" d="M12 12C14 28 13 46 12 64C12.3 58 12.4 52 12.5 47C17 37 27 35 28.5 46 29.5 53 28.5 59 30 64"/><path class="dot" pathLength="1" style="--d:0.62s;--t:0.08s" d="M41.5 27.5l.6.4"/><path pathLength="1" style="--d:0.74s;--t:0.22s" d="M42 40C41.5 48 41.5 56 43 64"/><path pathLength="1" style="--d:1.02s;--t:0.26s" d="M60 10C58.5 24 58.5 36 59.5 49"/><path class="dot" pathLength="1" style="--d:1.34s;--t:0.08s" d="M59.6 61.5l.6.4"/><path class="spark" pathLength="1" style="--d:1.50s;--t:0.14s" d="M76 22l9-9"/><path class="spark" pathLength="1" style="--d:1.60s;--t:0.14s" d="M80 35l12-1"/><path class="spark" pathLength="1" style="--d:1.70s;--t:0.14s" d="M74 9l3-9"/><g transform="translate(1.6 -1.2) rotate(1.5 50 40)"><path class="ghost" pathLength="1" style="--d:0.04s;--t:0.55s" d="M12 12C14 28 13 46 12 64C12.3 58 12.4 52 12.5 47C17 37 27 35 28.5 46 29.5 53 28.5 59 30 64"/><path class="ghost" pathLength="1" style="--d:0.66s;--t:0.08s" d="M41.5 27.5l.6.4"/><path class="ghost" pathLength="1" style="--d:0.78s;--t:0.22s" d="M42 40C41.5 48 41.5 56 43 64"/><path class="ghost" pathLength="1" style="--d:1.06s;--t:0.26s" d="M60 10C58.5 24 58.5 36 59.5 49"/><path class="ghost" pathLength="1" style="--d:1.38s;--t:0.08s" d="M59.6 61.5l.6.4"/><path class="ghost" pathLength="1" style="--d:1.54s;--t:0.14s" d="M76 22l9-9"/><path class="ghost" pathLength="1" style="--d:1.64s;--t:0.14s" d="M80 35l12-1"/><path class="ghost" pathLength="1" style="--d:1.74s;--t:0.14s" d="M74 9l3-9"/></g></g></svg></div>
+    <h1><span class="j">J</span>ess <span class="w">Weng</span></h1>
+    <div class="cut" role="img" aria-label="Jess Weng"><img class="ol o0" src="photos/jess-outline-0.png?v=4" alt=""><img class="ol o1" src="photos/jess-outline-1.png?v=4" alt=""><img class="ol o2" src="photos/jess-outline-2.png?v=4" alt=""><img class="me" src="photos/jess-cutout-base.png" alt=""><svg class="hi" viewBox="68 -4 30 44" aria-hidden="true"><defs><filter id="chalk" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="5" result="w"/><feDisplacementMap in="SourceGraphic" in2="w" scale="3.4" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="2" result="g"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.75" result="grain"/><feComposite in="d" in2="grain" operator="in"/></filter></defs><g filter="url(#chalk)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="spark" pathLength="1" style="--d:1.50s;--t:0.14s" d="M76 22l9-9"/><path class="spark" pathLength="1" style="--d:1.60s;--t:0.14s" d="M80 35l12-1"/><path class="spark" pathLength="1" style="--d:1.70s;--t:0.14s" d="M74 9l3-9"/><g transform="translate(1.6 -1.2) rotate(1.5 50 40)"></g></g></svg></div>
   </div>
 </section>
 
 <section class="scene s-role" aria-label="LangChain">
   <div class="screen">
-    <span class="slate">Scene 02</span>
+    <span class="slate">Scene 02</span><svg class="dd lg campus brown-hall" viewBox="0 -8 220 206" aria-hidden="true"><defs><mask id="brick-m" maskUnits="userSpaceOnUse" x="0" y="-10" width="220" height="210"><path d="M14 196V100H206V196ZM80 100V70H140V100Z" fill="#fff"/><path d="M86 96V82.05Q90.5 74.85 95 82.05V96ZM98 96V82.05Q102.5 74.85 107 82.05V96ZM110 96V82.05Q114.5 74.85 119 82.05V96ZM122 96V82.05Q126.5 74.85 131 82.05V96ZM20 140V118.95Q25.5 110.15 31 118.95V140ZM34 140V118.95Q39.5 110.15 45 118.95V140ZM48 140V118.95Q53.5 110.15 59 118.95V140ZM96 140V118.95Q101.5 110.15 107 118.95V140ZM113 140V118.95Q118.5 110.15 124 118.95V140ZM161 140V118.95Q166.5 110.15 172 118.95V140ZM175 140V118.95Q180.5 110.15 186 118.95V140ZM189 140V118.95Q194.5 110.15 200 118.95V140ZM30 184V161.4Q36.0 151.8 42 161.4V184ZM56 184V161.4Q62.0 151.8 68 161.4V184ZM152 184V161.4Q158.0 151.8 164 161.4V184ZM178 184V161.4Q184.0 151.8 190 161.4V184ZM99 196V169.9Q110.0 152.3 121 169.9V196Z" fill="#000"/></mask></defs><path d="M2 196C70 194 150 197 218 195M14 196V100H206V196M80 196V70H140V196M76 64H144M78 70H142M80 64L110 4L140 64M93 38H127M89 46H131M110 4V-5M10 101L28 78H80M140 78H192L210 101M36 97L46 76L56 97M164 97L174 76L184 97M20 100V82H27V92M14 106H206M14 146H206M14 150H206M84 98V83Q110 64 136 83V98M94 196V162Q110 142 126 162V196M96 190H124M98 193H122M86 96V82.05Q90.5 74.85 95 82.05V96ZM98 96V82.05Q102.5 74.85 107 82.05V96ZM110 96V82.05Q114.5 74.85 119 82.05V96ZM122 96V82.05Q126.5 74.85 131 82.05V96ZM20 140V118.95Q25.5 110.15 31 118.95V140ZM34 140V118.95Q39.5 110.15 45 118.95V140ZM48 140V118.95Q53.5 110.15 59 118.95V140ZM96 140V118.95Q101.5 110.15 107 118.95V140ZM113 140V118.95Q118.5 110.15 124 118.95V140ZM161 140V118.95Q166.5 110.15 172 118.95V140ZM175 140V118.95Q180.5 110.15 186 118.95V140ZM189 140V118.95Q194.5 110.15 200 118.95V140ZM30 184V161.4Q36.0 151.8 42 161.4V184ZM56 184V161.4Q62.0 151.8 68 161.4V184ZM152 184V161.4Q158.0 151.8 164 161.4V184ZM178 184V161.4Q184.0 151.8 190 161.4V184ZM99 196V169.9Q110.0 152.3 121 169.9V196Z"/><path d="M43 84a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M171 84a3 3 0 1 0 6 0a3 3 0 1 0 -6 0M41 96V90H45V96M47 96V90H51V96M169 96V90H173V96M175 96V90H179V96"/><g mask="url(#brick-m)"><path class="ht" d="M-200 206L-90 64M-193 206L-83 64M-186 206L-76 64M-179 206L-69 64M-172 206L-62 64M-165 206L-55 64M-158 206L-48 64M-151 206L-41 64M-144 206L-34 64M-137 206L-27 64M-130 206L-20 64M-123 206L-13 64M-116 206L-6 64M-109 206L1 64M-102 206L8 64M-95 206L15 64M-88 206L22 64M-81 206L29 64M-74 206L36 64M-67 206L43 64M-60 206L50 64M-53 206L57 64M-46 206L64 64M-39 206L71 64M-32 206L78 64M-25 206L85 64M-18 206L92 64M-11 206L99 64M-4 206L106 64M3 206L113 64M10 206L120 64M17 206L127 64M24 206L134 64M31 206L141 64M38 206L148 64M45 206L155 64M52 206L162 64M59 206L169 64M66 206L176 64M73 206L183 64M80 206L190 64M87 206L197 64M94 206L204 64M101 206L211 64M108 206L218 64M115 206L225 64M122 206L232 64M129 206L239 64M136 206L246 64M143 206L253 64M150 206L260 64M157 206L267 64M164 206L274 64M171 206L281 64M178 206L288 64M185 206L295 64M192 206L302 64M199 206L309 64M206 206L316 64M213 206L323 64M220 206L330 64M227 206L337 64M234 206L344 64M-40 206L-150 64M-31 206L-141 64M-22 206L-132 64M-13 206L-123 64M-4 206L-114 64M5 206L-105 64M14 206L-96 64M23 206L-87 64M32 206L-78 64M41 206L-69 64M50 206L-60 64M59 206L-51 64M68 206L-42 64M77 206L-33 64M86 206L-24 64M95 206L-15 64M104 206L-6 64M113 206L3 64M122 206L12 64M131 206L21 64M140 206L30 64M149 206L39 64M158 206L48 64M167 206L57 64M176 206L66 64M185 206L75 64M194 206L84 64M203 206L93 64M212 206L102 64M221 206L111 64M230 206L120 64M239 206L129 64M248 206L138 64M257 206L147 64M266 206L156 64M275 206L165 64M284 206L174 64M293 206L183 64M302 206L192 64M311 206L201 64M320 206L210 64M329 206L219 64" style="opacity:.32"/><path class="ht" d="M19 104h6M30 104h6M41 104h6M52 104h6M63 104h6M74 104h6M85 104h6M96 104h6M107 104h6M118 104h6M129 104h6M140 104h6M151 104h6M162 104h6M173 104h6M184 104h6M195 104h6M14 110h6M25 110h6M36 110h6M47 110h6M58 110h6M69 110h6M80 110h6M91 110h6M102 110h6M113 110h6M124 110h6M135 110h6M146 110h6M157 110h6M168 110h6M179 110h6M190 110h6M201 110h6M19 116h6M30 116h6M41 116h6M52 116h6M63 116h6M74 116h6M85 116h6M96 116h6M107 116h6M118 116h6M129 116h6M140 116h6M151 116h6M162 116h6M173 116h6M184 116h6M195 116h6M14 122h6M25 122h6M36 122h6M47 122h6M58 122h6M69 122h6M80 122h6M91 122h6M102 122h6M113 122h6M124 122h6M135 122h6M146 122h6M157 122h6M168 122h6M179 122h6M190 122h6M201 122h6M19 128h6M30 128h6M41 128h6M52 128h6M63 128h6M74 128h6M85 128h6M96 128h6M107 128h6M118 128h6M129 128h6M140 128h6M151 128h6M162 128h6M173 128h6M184 128h6M195 128h6M14 134h6M25 134h6M36 134h6M47 134h6M58 134h6M69 134h6M80 134h6M91 134h6M102 134h6M113 134h6M124 134h6M135 134h6M146 134h6M157 134h6M168 134h6M179 134h6M190 134h6M201 134h6M19 140h6M30 140h6M41 140h6M52 140h6M63 140h6M74 140h6M85 140h6M96 140h6M107 140h6M118 140h6M129 140h6M140 140h6M151 140h6M162 140h6M173 140h6M184 140h6M195 140h6M14 146h6M25 146h6M36 146h6M47 146h6M58 146h6M69 146h6M80 146h6M91 146h6M102 146h6M113 146h6M124 146h6M135 146h6M146 146h6M157 146h6M168 146h6M179 146h6M190 146h6M201 146h6M19 152h6M30 152h6M41 152h6M52 152h6M63 152h6M74 152h6M85 152h6M96 152h6M107 152h6M118 152h6M129 152h6M140 152h6M151 152h6M162 152h6M173 152h6M184 152h6M195 152h6M14 158h6M25 158h6M36 158h6M47 158h6M58 158h6M69 158h6M80 158h6M91 158h6M102 158h6M113 158h6M124 158h6M135 158h6M146 158h6M157 158h6M168 158h6M179 158h6M190 158h6M201 158h6M19 164h6M30 164h6M41 164h6M52 164h6M63 164h6M74 164h6M85 164h6M96 164h6M107 164h6M118 164h6M129 164h6M140 164h6M151 164h6M162 164h6M173 164h6M184 164h6M195 164h6M14 170h6M25 170h6M36 170h6M47 170h6M58 170h6M69 170h6M80 170h6M91 170h6M102 170h6M113 170h6M124 170h6M135 170h6M146 170h6M157 170h6M168 170h6M179 170h6M190 170h6M201 170h6M19 176h6M30 176h6M41 176h6M52 176h6M63 176h6M74 176h6M85 176h6M96 176h6M107 176h6M118 176h6M129 176h6M140 176h6M151 176h6M162 176h6M173 176h6M184 176h6M195 176h6M14 182h6M25 182h6M36 182h6M47 182h6M58 182h6M69 182h6M80 182h6M91 182h6M102 182h6M113 182h6M124 182h6M135 182h6M146 182h6M157 182h6M168 182h6M179 182h6M190 182h6M201 182h6M19 188h6M30 188h6M41 188h6M52 188h6M63 188h6M74 188h6M85 188h6M96 188h6M107 188h6M118 188h6M129 188h6M140 188h6M151 188h6M162 188h6M173 188h6M184 188h6M195 188h6M14 194h6M25 194h6M36 194h6M47 194h6M58 194h6M69 194h6M80 194h6M91 194h6M102 194h6M113 194h6M124 194h6M135 194h6M146 194h6M157 194h6M168 194h6M179 194h6M190 194h6M201 194h6"/></g><path class="ht" d="M106.0 12H114.0M103.5 17H116.5M101.0 22H119.0M98.5 27H121.5M96.0 32H124.0M93.5 37H126.5M91.0 42H129.0M88.5 47H131.5M86.0 52H134.0M83.5 57H136.5"/></svg><svg class="dd lg campus columbia-hall" viewBox="0 -8 240 206" aria-hidden="true"><path d="M2 196C70 194 170 197 238 195M44 196H196M40 191H200M36 186H204M28 186V98H212V186M8 186V122H28M212 122H232V186M50 98V112H190V98M48 98H192M58.0 114V184M63.0 114V184M57.0 114H64.0M71.5 114V184M76.5 114V184M70.5 114H77.5M85.0 114V184M90.0 114V184M84.0 114H91.0M98.5 114V184M103.5 114V184M97.5 114H104.5M112.0 114V184M117.0 114V184M111.0 114H118.0M125.5 114V184M130.5 114V184M124.5 114H131.5M139.0 114V184M144.0 114V184M138.0 114H145.0M152.5 114V184M157.5 114V184M151.5 114H158.5M166.0 114V184M171.0 114V184M165.0 114H172.0M179.5 114V184M184.5 114V184M178.5 114H185.5M70 98V60H170V98M90 96V93.0Q120.0 45.0 150 93.0V96ZM110 96V70M130 96V70M90 84H150M64 60Q120 -10 176 60ZM80 44Q120 22 160 44M72 54Q120 30 168 54M115 26V17H125V26M113 17H127M120 17V10"/><path class="ht" d="M74 66l4 -6M82 66l4 -6M90 66l4 -6M98 66l4 -6M106 66l4 -6M114 66l4 -6M122 66l4 -6M130 66l4 -6M138 66l4 -6M146 66l4 -6M154 66l4 -6M162 66l4 -6"/></svg>
     <!-- a bear (Brown) and a lion (Columbia) wander in from either side, high-five in the middle, then head back -->
     <div class="critters" aria-hidden="true">
       <span class="bear"><svg viewBox="0 0 48 34"><g class="rear">
-        <g class="flag" transform="translate(17 17) scale(1.4) translate(-17 -17)"><path d="M17 17V-11" stroke="#5A4030" stroke-width="1.2" stroke-linecap="round"/><g class="cloth"><path d="M17.4 -11H41l-1.6 4.2L41 -2.6H17.4Z" fill="#4E3629"/><text class="ft plain" x="28.6" y="-4.9">BROWN</text><text class="ft mirror" transform="translate(57.2 0) scale(-1 1)" x="28.6" y="-4.9">BROWN</text></g></g>
-                <g class="leg a"><rect x="11" y="23" width="5" height="10" rx="2.5" fill="var(--bear)"/></g>
-        <g class="leg b"><rect x="29" y="23" width="5" height="10" rx="2.5" fill="var(--bear)"/></g>
+        <g class="flag" transform="translate(0 8) translate(17 17) scale(1.4) translate(-17 -17)"><path d="M17 17V-11" stroke="#5A4030" stroke-width="1.2" stroke-linecap="round"/><g class="cloth"><path d="M17.4 -11H41l-1.6 4.2L41 -2.6H17.4Z" fill="#4E3629"/><text class="ft plain" x="28.6" y="-4.9">BROWN</text><text class="ft mirror" transform="translate(57.2 0) scale(-1 1)" x="28.6" y="-4.9">BROWN</text></g></g>
+                <g class="leg a"><rect x="10" y="23" width="5" height="10" rx="2.5" fill="var(--bear)"/></g>
+        <g class="leg b"><rect x="25" y="23" width="5" height="10" rx="2.5" fill="var(--bear)"/></g>
         <circle cx="7" cy="16" r="2.4" fill="var(--bear)"/>
         <ellipse cx="22" cy="19" rx="15" ry="9" fill="var(--bear)"/>
         <g class="b-head"><circle cx="34" cy="6.5" r="2.8" fill="var(--bear)"/><circle cx="34" cy="6.5" r="1.3" fill="var(--bear-light)"/>
         <circle cx="37" cy="12.5" r="7" fill="var(--bear)"/>
         <ellipse cx="43.2" cy="14.6" rx="3.6" ry="2.7" fill="var(--bear-light)"/>
         <circle cx="46.3" cy="13.9" r="1.2" fill="var(--bear-dark)"/>
-        <circle cx="39" cy="10.8" r="1" fill="var(--bear-dark)"/></g>
-        <g class="leg b"><rect x="14" y="23" width="5" height="10" rx="2.5" fill="var(--bear)" style="filter:brightness(1.12)"/></g>
-        <g class="five"><g class="leg a"><rect x="32" y="23" width="5" height="10" rx="2.5" fill="var(--bear)" style="filter:brightness(1.12)"/><ellipse cx="34.5" cy="31" rx="1.7" ry="1.4" fill="var(--bear-light)"/></g></g>
+        <circle class="eye" cx="39" cy="10.8" r="1" fill="var(--bear-dark)"/><path class="happy" d="M37.8 11.3Q39 9.7 40.2 11.3" fill="none" stroke="var(--bear-dark)" stroke-width=".8" stroke-linecap="round"/></g>
+        <g class="leg b"><rect x="13" y="23" width="5" height="10" rx="2.5" fill="var(--bear)" style="filter:brightness(1.12)"/></g>
+        <g class="five"><g class="leg a"><rect x="28" y="23" width="5" height="10" rx="2.5" fill="var(--bear)" style="filter:brightness(1.12)"/><ellipse cx="30.5" cy="31" rx="1.7" ry="1.4" fill="var(--bear-light)"/></g></g>
       </g></svg></span>
       <span class="lion"><span class="roar">Roar!</span><svg viewBox="0 0 56 38"><g class="rear">
-        <g class="flag" transform="translate(18 18) scale(1.4) translate(-18 -18)"><path d="M18 18V-12" stroke="#5A4030" stroke-width="1.2" stroke-linecap="round"/><g class="cloth"><path d="M18.4 -12H48.5l-1.6 4.2L48.5 -3.6H18.4Z" fill="#B9D9EB"/><text class="ft plain" x="32.8" y="-5.9">COLUMBIA</text><text class="ft mirror" transform="translate(65.6 0) scale(-1 1)" x="32.8" y="-5.9">COLUMBIA</text></g></g>
+        <g class="flag" transform="translate(0 8) translate(18 18) scale(1.4) translate(-18 -18)"><path d="M18 18V-12" stroke="#5A4030" stroke-width="1.2" stroke-linecap="round"/><g class="cloth"><path d="M18.4 -12H48.5l-1.6 4.2L48.5 -3.6H18.4Z" fill="#B9D9EB"/><text class="ft plain" x="32.8" y="-5.9">COLUMBIA</text><text class="ft mirror" transform="translate(65.6 0) scale(-1 1)" x="32.8" y="-5.9">COLUMBIA</text></g></g>
                 <g class="tail"><path d="M9 20C5 18 3 15 3 11" fill="none" stroke="var(--lion)" stroke-width="2" stroke-linecap="round"/><circle cx="3" cy="10" r="2.4" fill="var(--mane)"/></g>
         <g class="leg a"><rect x="12" y="25" width="5" height="11" rx="2.5" fill="var(--lion)" style="filter:brightness(.9)"/></g>
         <g class="leg b"><rect x="31" y="25" width="5" height="11" rx="2.5" fill="var(--lion)" style="filter:brightness(.9)"/></g>
@@ -456,7 +546,7 @@ body.intro{overflow:hidden}
         <g class="jaw"><ellipse cx="47" cy="18.8" rx="3.1" ry="1.6" fill="var(--lion-light)"/></g>
         <ellipse cx="47.6" cy="16.4" rx="3.1" ry="2.3" fill="var(--lion-light)"/>
         <circle cx="50.3" cy="15.6" r="1.1" fill="#3A1F12"/>
-        <circle cx="44.2" cy="13.2" r=".95" fill="#3A1F12"/>
+        <circle class="eye" cx="44.2" cy="13.2" r=".95" fill="#3A1F12"/><path class="happy" d="M43 13.7Q44.2 12.1 45.4 13.7" fill="none" stroke="#3A1F12" stroke-width=".8" stroke-linecap="round"/>
         </g>
       
         <g class="five"><g class="leg a"><rect x="34" y="25" width="5" height="11" rx="2.5" fill="var(--lion)"/><ellipse cx="36.5" cy="34" rx="1.7" ry="1.4" fill="var(--lion-light)"/></g></g>
@@ -466,21 +556,22 @@ body.intro{overflow:hidden}
     <div class="clap">
       <div class="stick"></div><div class="base"></div>
       <div class="rows">
-        <div class="full"><small>Production</small><strong>LangChain</strong></div>
+        <div class="prod"><svg class="lc-chalk" viewBox="-8 -8 176 176" aria-hidden="true"><defs><filter id="lc-fill"><feFlood flood-color="#F2EEE6"/><feComposite in2="SourceAlpha" operator="in"/></filter></defs><g class="lc-boil"><image href="photos/bird.png" width="160" height="160" filter="url(#lc-fill)"/></g></svg><small>Production</small><strong>LangChain</strong></div>
         <div><small>Role</small><strong>Education Engineer</strong></div>
-        <div><small>Prev scenes</small><strong>CS @ Brown<br>BA @ Columbia</strong></div>
+        <div class="full"><small>Prev scenes</small><strong>Computer Science @ Brown<br>Business Analytics @ Columbia</strong></div>
       </div>
-      <p>Helping developers learn and build with hands-on content across LangChain&rsquo;s ecosystem.</p>
+      <p>Helping developers learn and build with LangChain.</p>
     </div>
   </div>
 </section>
 
 <section class="scene s-talks" aria-label="Workshops and talks">
   <div class="screen">
-    <span class="slate">Scene 03</span>
+    <span class="slate">Scene 03</span><svg class="dd lg" style="left:6%;bottom:12%;width:52px" viewBox="0 0 60 100" aria-hidden="true"><path d="M20 10c0-12 20-12 20 0v26c0 12-20 12-20 0z"/><path class="ht" d="M22 16h16M22 22h16M22 28h16"/><path d="M12 34c0 16 36 16 36 0M30 50v22M18 74c8-2 16-2 24 0"/></svg><svg class="dd lg" style="right:2.5%;top:34%;width:120px" viewBox="0 0 120 74" aria-hidden="true"><path d="M10 10C40 6 90 8 112 12C114 30 113 44 110 52C80 55 50 54 34 53L18 68L22 52C14 50 10 48 9 40C8 30 8 18 10 10Z"/><path class="ht" d="M22 24C34 22 46 26 58 23S82 25 98 23M22 34C32 32 44 36 56 33S74 35 84 33M22 44C30 42 40 45 50 43"/></svg>
     <p class="cap">Workshops &amp; talks</p>
+    <button class="flip" id="flip" hidden aria-label="Show more talks"><span class="ear" aria-hidden="true"></span><span class="lbl">more talks &rarr;</span></button>
     <div class="tickets">
-      <a class="ticket" href="https://events.langchain.com/on-demand/64cd2752-8cf2-415f-8e64-791dc61e39ac" target="_blank" rel="noopener"><span class="stub"><span>Nov<b>03</b></span></span><span class="main"><small>Workshop</small><b>Agent Memory 101: Context Engineering</b></span></a>
+      <div class="ticket pair"><span class="stub"><span>Nov<b>03 &amp; 09</b></span></span><span class="main"><small>Workshop series</small><b>Agent Memory</b><span class="parts"><a href="https://events.langchain.com/on-demand/64cd2752-8cf2-415f-8e64-791dc61e39ac" target="_blank" rel="noopener">101: Context Engineering&nbsp;&#8599;</a><a href="https://goldcast.ondemand.goldcast.io/on-demand/fd1ca72d-936d-49ef-99ef-dca8c67b6aeb" target="_blank" rel="noopener">102: Context Retrieval &amp; Storage&nbsp;&#8599;</a></span></span></div>
       <a class="ticket" href="https://maven.com/p/73db9b/beyond-simple-agents-building-with-lang-chain-deep-agents" target="_blank" rel="noopener"><span class="stub"><span>Oct<b>19</b></span></span><span class="main"><small>Invited talk</small><b>Global AI Builder Series</b></span></a>
       <a class="ticket" href="https://www.oreilly.com/live/expert-showcase-agent-memory.html" target="_blank" rel="noopener"><span class="stub"><span>Oct<b>13</b></span></span><span class="main"><small>Invited talk</small><b>O&rsquo;Reilly Expert Showcase: Agent Memory</b></span></a>
       <a class="ticket" href="https://events.langchain.com/on-demand/bac35c58-985f-449c-826d-d5a8474ce2fe" target="_blank" rel="noopener"><span class="stub"><span>Sep<b>17</b></span></span><span class="main"><small>Workshop</small><b>Agent Harnesses &amp; Deep Agents 101</b></span></a>
@@ -490,12 +581,13 @@ body.intro{overflow:hidden}
 
 <section class="scene s-shorts" aria-label="Short videos">
   <div class="screen">
-    <span class="slate">Scene 04</span>
+    <span class="slate">Scene 04</span><svg class="dd lg star" style="left:9%;top:12%;width:38px;rotate:-8deg" viewBox="0 0 48 48" aria-hidden="true"><path d="M23.0 6.3 L34.6 39.0 L7.1 18.1 L41.4 17.7 L13.4 39.7 L25.3 5.2"/></svg><svg class="dd lg star" style="left:30%;top:22%;width:22px;rotate:12deg" viewBox="0 0 48 48" aria-hidden="true"><path d="M23.7 6.0 L35.5 38.7 L5.5 18.8 L43.6 18.6 L11.5 41.9 L23.6 3.5"/></svg><svg class="dd lg star" style="right:12%;top:14%;width:30px;rotate:6deg" viewBox="0 0 48 48" aria-hidden="true"><path d="M23.8 3.5 L35.9 40.9 L4.2 17.6 L43.5 19.8 L10.9 43.5 L24.8 4.8"/></svg><svg class="dd lg star" style="right:27%;top:8%;width:18px;rotate:-14deg" viewBox="0 0 48 48" aria-hidden="true"><path d="M24.0 5.4 L37.0 42.1 L2.6 18.8 L43.7 18.5 L12.6 42.5 L23.5 1.8"/></svg><svg class="dd lg star" style="left:16%;bottom:12%;width:26px;rotate:10deg" viewBox="0 0 48 48" aria-hidden="true"><path d="M25.5 5.2 L34.8 40.8 L7.1 18.6 L39.9 20.2 L12.6 39.4 L23.6 0.1"/></svg><svg class="dd lg star" style="right:18%;bottom:16%;width:34px;rotate:-6deg" viewBox="0 0 48 48" aria-hidden="true"><path d="M25.2 5.7 L36.2 42.4 L6.8 20.4 L40.4 18.6 L13.0 40.4 L23.3 3.2"/></svg><svg class="dd lg star" style="left:52%;bottom:9%;width:20px;rotate:18deg" viewBox="0 0 48 48" aria-hidden="true"><path d="M24.2 7.0 L36.4 42.3 L2.8 19.7 L45.5 19.3 L12.3 39.6 L23.5 0.1"/></svg>
     <p class="cap">Shorts &middot; five minutes or less</p>
     <div class="belt"><div class="strip">
       <div class="clip"><button class="thumb" data-yt="R0ckdFjUF5U" aria-label="Play: What is an Agent Harness?"></button><p>What is an Agent Harness?</p></div>
       <div class="clip"><button class="thumb" data-yt="bv1qgkbWhms" aria-label="Play: What is a Skill?"></button><p>What is a Skill?</p></div>
       <div class="clip"><button class="thumb" data-yt="8gCam2-iGLc" aria-label="Play: What is Deep Agents?"></button><p>What is Deep Agents?</p></div>
+      <div class="clip"><button class="thumb" data-yt="AekKS44xBhI" aria-label="Play: What Are Subagents?"></button><p>What Are Subagents?</p></div>
       <div class="clip"><button class="thumb" data-yt="rduH9wnXto8" aria-label="Play: Stripe's AI platform Kai was built with LangChain in 1 week"></button><p>Stripe&rsquo;s Kai, built with LangChain in 1 week</p></div>
       <div class="clip"><button class="thumb" data-yt="Ud5RsBegyfw" aria-label="Play: How Deep Agents Manages Context"></button><p>How Deep Agents Manages Context</p></div>
     </div></div>
@@ -503,9 +595,29 @@ body.intro{overflow:hidden}
   </div>
 </section>
 
-<section class="scene s-blogs" aria-label="Blogs">
+<section class="scene s-game" aria-label="Video game">
   <div class="screen">
     <span class="slate">Scene 05</span>
+    <svg class="dd " style="right:2.5%;top:7%;width:84px" viewBox="0 0 100 100" aria-hidden="true"><path d="M52 9C76 9 92 27 91 51C90 75 73 92 49 91C25 90 9 73 9 50C9 28 26 10 55 11"/><path d="M33 35c0-5 7-6 8-1s-6 7-8 1M60 62c1-7 10-7 10 0s-10 7-10 0M58 28c0-3 4-3 4 0"/><path class="ht" d="M20 62l14 14M17 52l26 26M18 42l36 36M26 38l12 12"/></svg><svg class="dd lg ghost" style="left:calc(52% + min(20%,200px) + 14px);bottom:17%;width:40px" viewBox="0 0 60 72" aria-hidden="true"><g><path d="M10 64V30C10 10 50 10 50 30V64L43 57L36 64L30 57L24 64L17 57Z"/><path d="M23 30c0 3 4 3 4 0s-4-3-4 0M34 30c0 3 4 3 4 0s-4-3-4 0"/><path d="M27 42c0 4 6 4 6 0s-6-4-6 0"/><path class="ht" d="M2 34c2-3 5-4 8-3M58 34c-2-3-5-4-8-3"/></g></svg><svg class="dd lg castle" style="left:52%;bottom:-2px;width:min(20%,200px)" viewBox="-6 -8 312 210" aria-hidden="true"><path d="M-4 195C80 191 200 198 306 193"/><path d="M41 195C40 160 41 120 40 90M80 195C81 160 79 124 80 90M35 91C52 89 68 92 85 90M36 90L61 38L84 91M61 38L61 26L73 30L61 34"/><path d="M221 195C220 160 221 122 220 90M260 195C261 158 259 120 260 90M215 91C232 89 248 92 265 90M216 90L240 40L264 91"/><path d="M80 110h14v10h14v-10h14v10h14v-10h14v10h14v-10h14v10h14v-10h14v10h14v-10"/><path d="M125 112C124 90 126 72 125 55M175 112C176 90 174 72 175 55M119 56C140 54 160 57 181 55M120 55L150 8L180 56M150 8L150 -4L163 1L150 5"/><path d="M135 195L135 166C135 147 165 147 165 166L165 195M150 152L150 195"/><path d="M55 125v-14c0-8 10-8 10 0v14zM235 125v-14c0-8 10-8 10 0v14zM145 95v-14c0-8 10-8 10 0v14zM100 160v-12c0-7 9-7 9 0v12zM191 160v-12c0-7 9-7 9 0v12z"/><path class="ht" d="M42 186l10-10M42 176l10-10M44 166l8-8M222 186l10-10M222 176l10-10M224 166l8-8"/></svg>
+    <div class="game">
+      <div class="game-copy">
+        <p class="cap">The video game</p>
+        <h2 class="h pixt"><span class="sr">Out of Context</span><svg viewBox="0 0 108 20" aria-hidden="true" shape-rendering="crispEdges"><path fill="currentColor" d="M43 0h5v1h-5zM23 1h2v1h-2zM42 1h6v1h-6zM81 1h2v1h-2zM105 1h2v1h-2zM23 2h1v1h-1zM42 2h5v1h-5zM81 2h1v1h-1zM105 2h1v1h-1zM22 3h2v1h-2zM41 3h3v1h-3zM80 3h2v1h-2zM104 3h2v1h-2zM21 4h5v1h-5zM41 4h5v1h-5zM55 4h1v1h-1zM79 4h5v1h-5zM103 4h5v1h-5zM3 5h4v1h-4zM10 5h3v1h-3zM15 5h3v1h-3zM21 5h5v1h-5zM34 5h4v1h-4zM41 5h5v1h-5zM54 5h4v1h-4zM62 5h4v1h-4zM69 5h3v1h-3zM73 5h2v1h-2zM79 5h5v1h-5zM86 5h4v1h-4zM94 5h3v1h-3zM98 5h4v1h-4zM103 5h5v1h-5zM2 6h5v1h-5zM10 6h3v1h-3zM15 6h3v1h-3zM21 6h5v1h-5zM33 6h5v1h-5zM41 6h5v1h-5zM53 6h6v1h-6zM61 6h5v1h-5zM69 6h8v1h-8zM79 6h5v1h-5zM85 6h6v1h-6zM94 6h3v1h-3zM98 6h3v1h-3zM103 6h5v1h-5zM1 7h7v1h-7zM10 7h3v1h-3zM15 7h3v1h-3zM21 7h3v1h-3zM32 7h7v1h-7zM41 7h3v1h-3zM52 7h2v1h-2zM55 7h3v1h-3zM60 7h7v1h-7zM69 7h3v1h-3zM73 7h4v1h-4zM79 7h3v1h-3zM84 7h8v1h-8zM95 7h3v1h-3zM100 7h1v1h-1zM103 7h3v1h-3zM1 8h3v1h-3zM5 8h4v1h-4zM10 8h3v1h-3zM15 8h3v1h-3zM21 8h3v1h-3zM32 8h3v1h-3zM36 8h4v1h-4zM41 8h3v1h-3zM52 8h2v1h-2zM60 8h3v1h-3zM64 8h4v1h-4zM69 8h3v1h-3zM74 8h3v1h-3zM79 8h3v1h-3zM85 8h2v1h-2zM89 8h2v1h-2zM95 8h3v1h-3zM103 8h3v1h-3zM1 9h3v1h-3zM6 9h3v1h-3zM10 9h3v1h-3zM15 9h3v1h-3zM21 9h3v1h-3zM32 9h3v1h-3zM37 9h3v1h-3zM41 9h3v1h-3zM51 9h3v1h-3zM60 9h3v1h-3zM65 9h3v1h-3zM69 9h3v1h-3zM74 9h3v1h-3zM79 9h3v1h-3zM85 9h2v1h-2zM89 9h1v1h-1zM96 9h3v1h-3zM103 9h3v1h-3zM1 10h3v1h-3zM6 10h3v1h-3zM10 10h3v1h-3zM15 10h3v1h-3zM21 10h3v1h-3zM32 10h3v1h-3zM37 10h3v1h-3zM41 10h3v1h-3zM51 10h3v1h-3zM60 10h3v1h-3zM65 10h3v1h-3zM69 10h3v1h-3zM74 10h3v1h-3zM79 10h3v1h-3zM85 10h4v1h-4zM95 10h4v1h-4zM103 10h3v1h-3zM1 11h3v1h-3zM6 11h2v1h-2zM10 11h3v1h-3zM15 11h3v1h-3zM21 11h3v1h-3zM32 11h3v1h-3zM37 11h2v1h-2zM41 11h3v1h-3zM51 11h4v1h-4zM60 11h3v1h-3zM65 11h2v1h-2zM69 11h3v1h-3zM74 11h3v1h-3zM79 11h3v1h-3zM85 11h3v1h-3zM95 11h1v1h-1zM97 11h3v1h-3zM103 11h3v1h-3zM1 12h4v1h-4zM6 12h2v1h-2zM10 12h3v1h-3zM14 12h4v1h-4zM21 12h4v1h-4zM32 12h4v1h-4zM37 12h2v1h-2zM41 12h3v1h-3zM52 12h6v1h-6zM60 12h4v1h-4zM65 12h2v1h-2zM69 12h3v1h-3zM74 12h3v1h-3zM79 12h4v1h-4zM85 12h4v1h-4zM94 12h2v1h-2zM98 12h3v1h-3zM103 12h4v1h-4zM0 13h7v1h-7zM10 13h9v1h-9zM21 13h4v1h-4zM31 13h7v1h-7zM41 13h3v1h-3zM52 13h5v1h-5zM59 13h7v1h-7zM69 13h4v1h-4zM74 13h3v1h-3zM79 13h4v1h-4zM85 13h6v1h-6zM94 13h2v1h-2zM98 13h3v1h-3zM103 13h4v1h-4zM2 14h4v1h-4zM10 14h4v1h-4zM16 14h2v1h-2zM22 14h2v1h-2zM33 14h4v1h-4zM41 14h2v1h-2zM53 14h3v1h-3zM61 14h4v1h-4zM69 14h3v1h-3zM74 14h2v1h-2zM80 14h2v1h-2zM86 14h4v1h-4zM93 14h3v1h-3zM98 14h2v1h-2zM104 14h2v1h-2zM4 15h1v1h-1zM35 15h1v1h-1zM41 15h2v1h-2zM63 15h1v1h-1zM89 15h1v1h-1zM41 16h2v1h-2zM41 17h1v1h-1zM41 18h1v1h-1zM40 19h2v1h-2z"/></svg></h2>
+        <p class="blurb">I made a videogame that teaches you how to use LangChain&rsquo;s open source agent harness Deep Agents.</p>
+        <ul class="game-menu">
+          <li><a href="https://github.com/JessWeng18/out-of-context" target="_blank" rel="noopener">Play the game &#8599;</a></li>
+          <li><a href="https://x.com/jess_weng18/status/2125653978965016691" target="_blank" rel="noopener">My playthrough on X &#8599;</a></li>
+          <li><a href="https://academy.langchain.com" target="_blank" rel="noopener">LangChain Academy &#8599;</a></li>
+        </ul>
+      </div>
+      <div class="monitor"><svg class="dd lg note" viewBox="0 0 170 50" aria-hidden="true"><path d="M58 8C42 6 26 12 14 32"/><path d="M8 22l6 11 10-6"/><text x="112" y="30" text-anchor="middle">press play!</text></svg><button class="thumb" data-yt="PY5d-_fycso" data-img="photos/out-of-context.jpg?v=2" aria-label="Play: Deep Agents Tutorial: Learn It by Playing an Escape Room"></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="scene s-blogs" aria-label="Blogs">
+  <div class="screen">
+    <span class="slate">Scene 06</span><svg class="dd lg" style="left:6%;bottom:10%;width:170px" viewBox="0 0 170 34" aria-hidden="true"><path d="M10 9C50 8 90 9 124 9L150 17L124 25C90 25 50 26 10 25Z"/><path d="M124 9v16M10 9v16M18 9v16"/><path class="ht" d="M140 14l10 3-10 3"/></svg>
     <p class="cap">The scripts (aka blogs)</p>
     <div class="pages">
       <a class="script" href="https://www.langchain.com/blog/context-engineering-starts-with-retrieval" target="_blank" rel="noopener"><span class="slug">Oct 23, 2026</span><span class="tt">Context Engineering Starts with Retrieval</span><span class="stamp">Final draft</span><span class="go">Read &rarr;</span></a>
@@ -514,16 +626,6 @@ body.intro{overflow:hidden}
   </div>
 </section>
 
-<section class="scene s-courses" aria-label="Courses">
-  <div class="screen">
-    <span class="slate">Scene 06</span>
-    <p class="cap" style="position:relative;z-index:1;margin-top:28px">LangChain Academy presents</p>
-    <div class="posters">
-      <div class="lit"><span class="spot"></span><a class="poster p1" href="https://academy.langchain.com/courses/foundation-introduction-to-deepagents" target="_blank" rel="noopener"><small class="desc">Build long-running agents with LangChain&rsquo;s open-source harness.</small><b>Deep Agents</b><em>Free &middot; Learn now &#8599;</em></a></div>
-      <div class="lit"><span class="spot"></span><a class="poster p2" href="https://academy.langchain.com/courses/quickstart-agent-builder?utm_source=linkedin&amp;utm_medium=social" target="_blank" rel="noopener"><small class="desc">Build and deploy no-code agents with LangSmith Fleet.</small><b>Fleet</b><em>Free &middot; Learn now &#8599;</em></a></div>
-    </div>
-  </div>
-</section>
 
 <section class="scene s-bloop" id="bloopers" aria-label="Blooper reel">
   <div class="screen">
@@ -543,12 +645,12 @@ body.intro{overflow:hidden}
 
 <section class="scene s-bts" aria-label="Behind the scenes">
   <div class="screen">
-    <span class="slate">Scene 08</span>
+    <span class="slate">Scene 08</span><svg class="dd lg" style="left:6%;top:14%;width:18px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v18M1 10h18M4 4l12 12M16 4L4 16" class="ht"/></svg><svg class="dd lg" style="left:10%;bottom:16%;width:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v18M1 10h18M4 4l12 12M16 4L4 16" class="ht"/></svg>
     <p class="cap">Conference behind the scenes &middot; Interrupt NYC</p>
     <div class="sheet">
       <figure class="frame"><img src="photos/interrupt-nyc-venue.jpg" alt="The Interrupt NYC venue, Halo Twenty Eight" loading="lazy"><figcaption><span>14A</span><span>Halo Twenty Eight</span></figcaption></figure>
       <figure class="frame"><img src="photos/interrupt-nyc-workshop.jpg" alt="Walking through the Deep Agents harness" loading="lazy"><figcaption><span>15A</span><span></span></figcaption></figure>
-      <figure class="frame"><img src="photos/interrupt-nyc-stage.jpg" alt="On stage cracking jokes" loading="lazy"><figcaption><span>16A</span><span>Terrible jokes</span></figcaption></figure>
+      <figure class="frame"><img src="photos/interrupt-nyc-stage.jpg" alt="On stage cracking jokes" loading="lazy"><figcaption><span>16A</span><span></span></figcaption></figure>
     </div>
   </div>
 </section>
@@ -562,7 +664,7 @@ body.intro{overflow:hidden}
     <span class="osd tc" id="tc">00:00:00:00</span><span class="osd sp">SP</span>
     <div class="menu-inner">
       <p class="cap" style="color:#C9D2DA">That&rsquo;s a wrap</p>
-      <h1>Jess Weng</h1>
+      <h1><span class="j">J</span>ess <span class="w">Weng</span></h1>
       <p class="quote">Thanks for watching :)</p>
       <ul class="menu-list">
         <li><a href="https://www.linkedin.com/in/jessweng" target="_blank" rel="noopener">LinkedIn</a></li>
@@ -593,17 +695,47 @@ const room=document.getElementById("room");
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let started=false;
 // click the room: the camcorder starts recording, its screen flips open... then the lights go out and the film begins
+// sound effects, all made on the fly (no audio files): the light switch, tearing a ticket, the clapperboard
+const sfx=(()=>{
+  let ac;
+  const ctx=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume()}catch(e){}return ac};
+  // a burst of shaped noise through a filter: shape(i/n) gives the loudness over time
+  const burst=(t,len,shape,type,freq,q,vol)=>{
+    const a=ctx();if(!a)return;const n=Math.floor(a.sampleRate*len),buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*shape(i/n,i);
+    const src=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();
+    src.buffer=buf;f.type=type;f.frequency.value=freq;f.Q.value=q;g.gain.value=vol;
+    src.connect(f).connect(g).connect(a.destination);src.start(a.currentTime+t)};
+  return{
+    click(){burst(0,.025,x=>Math.pow(1-x,4),"bandpass",2400,3,.9);burst(.07,.035,x=>Math.pow(1-x,4),"bandpass",1500,3,.6)},
+    tear(){   // a ticket stub: a few clicks along the perforation over a quiet fibrous rip
+      const a=ctx();if(!a)return;let t=0;
+      for(let k=0;k<4;k++){t+=.05+Math.random()*.04;burst(t,.012,x=>Math.pow(1-x,3),"bandpass",2600+Math.random()*1400,2.5,.25+Math.random()*.35)}
+      let amp=0;const f=a.createBiquadFilter(),g=a.createGain(),n=Math.floor(a.sampleRate*(t+.15)),buf=a.createBuffer(1,n,a.sampleRate),d=buf.getChannelData(0);
+      for(let i=0;i<n;i++){if(i%160===0)amp=Math.random()<.6?.3+Math.random()*.7:.1;const x=i/n;d[i]=(Math.random()*2-1)*amp*Math.min(1,x*5)*Math.pow(1-x,.7)}
+      const src=a.createBufferSource();src.buffer=buf;f.type="bandpass";f.Q.value=1.2;f.frequency.setValueAtTime(1200,a.currentTime);f.frequency.linearRampToValueAtTime(3400,a.currentTime+t+.15);g.gain.value=.06;
+      src.connect(f).connect(g).connect(a.destination);src.start()},
+    clack(){  // wood on wood: a hard knock with a short hollow ring
+      const a=ctx();if(!a)return;
+      burst(0,.05,x=>Math.pow(1-x,6),"lowpass",2600,.8,1.3);
+      burst(.016,.03,x=>Math.pow(1-x,6),"bandpass",1800,2,.5);
+      const o=a.createOscillator(),g=a.createGain(),t=a.currentTime;o.type="triangle";o.frequency.setValueAtTime(820,t);o.frequency.exponentialRampToValueAtTime(520,t+.08);
+      g.gain.setValueAtTime(.45,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.1)}
+  }})();
+const clickSound=()=>sfx.click();
 function roll(){
   if(started)return;started=true;
-  room.classList.add("rolling");
-  setTimeout(()=>room.classList.add("dark"),reduce?0:650);
-  setTimeout(()=>{room.classList.add("gone");document.body.classList.remove("intro");scrollTo(0,0);dispatchEvent(new Event("filmstart"));setTimeout(()=>room.hidden=true,1000)},reduce?0:1400);
+  setTimeout(clickSound,reduce?0:300);
+  room.classList.add("rolling","pulled");
+  setTimeout(()=>room.classList.add("closing"),reduce?0:360);
+  setTimeout(()=>room.classList.add("dark"),reduce?0:900);
+  setTimeout(()=>{room.classList.add("gone");document.body.classList.remove("intro");scrollTo(0,0);dispatchEvent(new Event("filmstart"));setTimeout(()=>room.hidden=true,1000)},reduce?0:1700);
 }
 if(reduce)document.getElementById("boil")?.remove();   // hand-drawn "line boil" on the camcorder, off for reduced motion
 room.addEventListener("click",roll);
 addEventListener("keydown",e=>{if(!started&&["Enter"," "].includes(e.key)){e.preventDefault();roll()}});
 document.getElementById("post-btn").addEventListener("click",()=>{const p=document.getElementById("post");p.hidden=false;io.observe(p);p.scrollIntoView({behavior:reduce?"auto":"smooth"})});
-document.getElementById("replay").addEventListener("click",()=>{room.hidden=false;started=false;room.classList.remove("rolling","dark","gone");document.body.classList.add("intro");scrollTo(0,0)});
+document.getElementById("replay").addEventListener("click",()=>{room.hidden=false;started=false;room.classList.remove("rolling","pulled","closing","dark","gone");document.body.classList.add("intro");scrollTo(0,0)});
 
 // the viewfinder timecode keeps running
 const tc=document.getElementById("tc"),t0=performance.now();
@@ -626,8 +758,11 @@ const startHi=()=>{if(hiStarted)return;hiStarted=true;titleVisible=true;setTimeo
 addEventListener("filmstart",startHi);
 // clapperboard: hover (or tap on phones) snaps it shut
 const clap=document.querySelector(".clap");
-if(clap){const snap=()=>{if(clap.classList.contains("snap"))return;clap.classList.add("snap");
-    if(!matchMedia("(prefers-reduced-motion: reduce)").matches){const b=document.createElement("span");b.className="bird";b.innerHTML='<img src="photos/bird.png" alt="">';clap.append(b);setTimeout(()=>b.remove(),2900)}};
+// the clack sends a few soft rings out across the background, from where the stick lands
+const ripple=()=>{if(reduce)return;const scr=clap.closest(".screen"),r=scr.getBoundingClientRect(),c=clap.getBoundingClientRect();
+  for(let i=0;i<3;i++){const d=document.createElement("span");d.className="ripple";d.style.left=c.left+c.width/2-r.left+"px";d.style.top=c.top-r.top+"px";d.style.animationDelay=i*.16+"s";scr.prepend(d);setTimeout(()=>d.remove(),2200)}};
+if(clap){const snap=()=>{if(clap.classList.contains("snap"))return;clap.classList.add("snap");setTimeout(()=>{sfx.clack();ripple();const cr=document.querySelector(".critters");if(cr){cr.classList.remove("jump");void cr.offsetWidth;cr.classList.add("jump");setTimeout(()=>cr.classList.remove("jump"),800)}},reduce?0:470);
+};
   clap.addEventListener("animationend",e=>{if(e.animationName==="clap-snap")clap.classList.remove("snap")});
   // hover only counts once the whole scene is on screen and the page has stopped scrolling,
   // so scrolling past with the cursor in the middle doesn't set it off
@@ -645,12 +780,18 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll(".scene:not([hidden])").forEach(s=>io.observe(s));
 
 // tickets: tear off the stub, then open the event page
+// talks come four to a page; the corner flips through them
+{const box=document.querySelector(".tickets"),all=[...box.querySelectorAll(".ticket")],per=4,pages=Math.ceil(all.length/per),btn=document.getElementById("flip"),lbl=btn.querySelector(".lbl");let pg=0;
+const show=()=>{all.forEach((t,i)=>t.hidden=Math.floor(i/per)!==pg);const last=pg===pages-1;lbl.innerHTML=last?"back to start &#8634;":"more talks &rarr;";btn.setAttribute("aria-label",last?"Back to the first talks":"Show more talks")};
+const hold=()=>{box.style.minHeight="";const h=box.offsetHeight;box.style.minHeight=h+"px"};
+if(pages>1){btn.hidden=false;show();hold();addEventListener("resize",()=>{if(pg===0)hold()});btn.addEventListener("click",()=>{pg=(pg+1)%pages;if(reduce){show();return}box.classList.remove("turn");void box.offsetWidth;box.classList.add("turn");setTimeout(show,340)})}}
 document.querySelectorAll(".ticket").forEach(t=>t.addEventListener("click",e=>{
   if(e.metaKey||e.ctrlKey||e.shiftKey)return;
+  const link=t.href?t:e.target.closest("a");if(!link)return;   // the series ticket only tears when one of its parts is picked
   e.preventDefault();if(t.classList.contains("torn"))return;
-  const href=t.href,r=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const href=link.href,r=matchMedia("(prefers-reduced-motion: reduce)").matches;
   t.classList.add("tug");
-  setTimeout(()=>{t.classList.remove("tug");t.classList.add("torn")},r?0:180);
+  setTimeout(()=>{t.classList.remove("tug");t.classList.add("torn");sfx.tear()},r?0:180);
   setTimeout(()=>{window.open(href,"_blank","noopener");setTimeout(()=>t.classList.remove("torn"),1200)},r?0:780);
 }));
 // shorts: duplicate the set so the belt loops seamlessly; stop the belt once something plays
@@ -666,9 +807,21 @@ document.getElementById("take-next").addEventListener("click",()=>showTake(tk+1)
 document.getElementById("take-prev").addEventListener("click",()=>showTake(tk-1));
 // shorts: show the thumbnail until clicked, then swap in the player
 document.querySelectorAll(".thumb").forEach(b=>{
-  const id=b.dataset.yt;b.style.backgroundImage=`url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)`;
-  b.addEventListener("click",()=>{b.closest(".belt").classList.add("stopped");const f=document.createElement("iframe");f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;f.title=b.getAttribute("aria-label");f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;b.replaceWith(f)});
+  const id=b.dataset.yt;b.style.backgroundImage=`url(${b.dataset.img||`https://i.ytimg.com/vi/${id}/hqdefault.jpg`})`;
+  b.addEventListener("click",()=>{b.closest(".belt")?.classList.add("stopped");const f=document.createElement("iframe");f.src=`https://www.youtube-nocookie.com/embed/${id}?autoplay=1`;f.title=b.getAttribute("aria-label");f.allow="autoplay; encrypted-media; picture-in-picture";f.allowFullscreen=true;b.replaceWith(f)});
 });
+// sketch outlines: two loose pen strokes around each card, redrawn if it resizes
+(()=>{const NS="http://www.w3.org/2000/svg",r=j=>(Math.random()-.5)*2*j;
+const rough=(w,h,j)=>{const P=[[4,4],[w-4,4],[w-4,h-4],[4,h-4]];let d="";for(let i=0;i<4;i++){const[a,b]=P[i],[c,e]=P[(i+1)%4],ox=(c-a)*.015,oy=(e-b)*.015;d+=`M${a-ox+r(j)} ${b-oy+r(j)}Q${(a+c)/2+r(j*1.6)} ${(b+e)/2+r(j*1.6)} ${c+ox+r(j)} ${e+oy+r(j)}`}return d};
+document.querySelectorAll(".clip>.thumb,.script,.reel,.s-game .monitor,.roles>div").forEach(el=>{
+  const host=el.matches(".thumb")?el.parentElement:el.matches(".monitor")?el:el.parentElement;
+  if(getComputedStyle(host).position==="static")host.style.position="relative";
+  const svg=document.createElementNS(NS,"svg");svg.setAttribute("class","sk-frame");svg.setAttribute("aria-hidden","true");host.append(svg);
+  const draw=()=>{const w=el.offsetWidth+12,h=el.offsetHeight+12;svg.style.display=w<20?"none":"";if(w<20)return;const own=host===el;
+    svg.style.left=(own?0:el.offsetLeft)-6+"px";svg.style.top=(own?0:el.offsetTop)-6+"px";svg.setAttribute("width",w);svg.setAttribute("height",h);svg.setAttribute("viewBox",`0 0 ${w} ${h}`);
+    svg.innerHTML=`<path d="${rough(w,h,2.2)}"/><path d="${rough(w,h,2.6)}" opacity=".7"/>`};
+  draw();new ResizeObserver(draw).observe(el)});
+})();
 window.movieGo=()=>{room.classList.add("gone");document.body.classList.remove("intro");dispatchEvent(new Event("filmstart"))};   // handy for testing
 })();
 </script>
