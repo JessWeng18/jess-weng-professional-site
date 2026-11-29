@@ -19,6 +19,8 @@
 /* laptops: each scene settles neatly in the middle of the screen. phones just scroll freely */
 .scene,.endcard{scroll-snap-align:center;scroll-margin-block:16px}
 @media (min-width:760px) and (hover:hover){html{scroll-behavior:smooth;scroll-snap-type:y mandatory}}
+/* phones: a gentle snap that only settles a scene once you stop near it, so it never fights your thumb */
+@media (max-width:759px){html{scroll-snap-type:y proximity}.scene,.endcard{scroll-snap-align:start;scroll-margin-top:14px}}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 var(--f-body);padding:0 16px}
 a{color:inherit}
 img{max-width:100%}
@@ -347,7 +349,7 @@ footer{padding:10px 0 60px;text-align:center;font:400 11px var(--f-mono);letter-
   .critters .lion .happy{animation:m-happy 18s ease-in-out infinite}.critters .lion .eye{animation:m-eye 18s ease-in-out infinite}
   .critters .roar{animation:m-roar 18s ease-out infinite}
   .screen{min-height:0;padding-block:56px}
-  body #room{--cam-w:58vw;--cam-b:12%}
+  body #room{--cam-w:58vw;--cam-b:12%;--cord-gap:calc(var(--cam-w)*.2 + 30px)}
   #room .beam{width:88vw}
   #room .inbeam{--mw:88vw}
   #room .pool{width:90vw}
@@ -367,7 +369,7 @@ footer{padding:10px 0 60px;text-align:center;font:400 11px var(--f-mono);letter-
   background:linear-gradient(rgb(255 238 205/.30),rgb(255 238 205/.08) 80%,transparent);filter:blur(6px);animation:flicker 7s ease-in-out infinite}
 @keyframes flicker{0%,100%{opacity:1}48%{opacity:.93}50%{opacity:.85}52%{opacity:.95}}
 .pool{position:absolute;left:50%;bottom:6%;width:min(72vw,640px);height:12%;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse,rgb(255 236 200/.22),transparent 70%)}
-#room{--cam-w:min(78vw,460px);--cam-b:7%}
+#room{--cam-w:min(78vw,460px,38vh);--cam-b:7%;--cord-gap:13vh}
 svg.cam{position:absolute;left:50%;bottom:var(--cam-b);width:var(--cam-w);height:auto;transform:translateX(-50%);overflow:visible;transition:transform 1.2s cubic-bezier(.5,0,.2,1)}
 .rec{fill:#7A2A26;animation:pulse 1.6s ease-in-out infinite}
 .ink{stroke:#F1E6D0;stroke-width:2.6}
@@ -378,10 +380,10 @@ svg.cam .tag{fill:#F1E6D0;opacity:.45}
 #room.rolling .rec{fill:#FF3B30;animation:none;filter:drop-shadow(0 0 5px #FF3B30)}
 
 /* the light's pull cord: sways a little, yanks down when pulled, then the beam squeezes shut to the middle */
-.cord{position:absolute;top:auto;bottom:min(calc(var(--cam-b) + var(--cam-w)*.906 + 30px),calc(100% - 110px));left:50%;translate:-25% 0;width:120px;height:330px;transform-origin:25% 0;animation:sway 4s ease-in-out infinite;overflow:visible}
+.cord{position:absolute;top:auto;bottom:min(calc(var(--cam-b) + var(--cam-w)*.706 + var(--cord-gap)),calc(100% - 110px));left:50%;translate:-25% 0;width:120px;height:330px;transform-origin:25% 0;animation:sway 7s ease-in-out infinite;overflow:visible}
 .cord .pull-lbl{stroke:#F1E6D0;stroke-width:2.3;opacity:.9}
 @keyframes sway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
-#room:hover .cord{animation-duration:1.6s}
+#room:hover .cord{animation-duration:4s}
 #room.pulled .cord{animation:yank .9s ease-in-out forwards}
 #room.pulled .cord .pull-lbl{opacity:0;transition:opacity .2s}
 @keyframes yank{0%{transform:none}38%{transform:translateY(64px)}60%{transform:translateY(-14px)}78%{transform:translateY(6px)}90%{transform:translateY(-2px)}100%{transform:none}}
@@ -452,6 +454,7 @@ h1 .j::after{display:none;content:"";position:absolute;left:46%;top:.05em;width:
 h1 .w{display:inline-block}
 .s-title h1,.menu-inner h1{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;letter-spacing:.04em;text-transform:uppercase;filter:url(#sk-wob)}  /* movie-poster caps, gently hand-drawn */
 .menu-inner h1{filter:url(#sk-wob-sm);letter-spacing:.07em}
+@media (max-width:759px){.s-title h1{filter:url(#sk-wob-sm);letter-spacing:.07em}}
 .pixt svg{display:block;width:min(100%,460px);height:auto;color:#F3E6E0}
 @media (max-width:759px){.pixt svg{margin:0 auto;width:min(100%,330px)}}
 .s-game .dd{opacity:.85}
