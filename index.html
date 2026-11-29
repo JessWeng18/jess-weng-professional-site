@@ -60,12 +60,12 @@ img{max-width:100%}
 @keyframes boil{0%{opacity:1}33.3%,100%{opacity:0}}
 .s-title .cut{position:absolute;right:3%;bottom:-11%;height:min(74%,calc(50vw * 1156 / 1191));aspect-ratio:1191/1156;max-width:50%;filter:drop-shadow(0 10px 24px rgb(0 0 0/.35))}
 @media (max-width:759px){
-  .s-title .cut .hi{left:73%;top:2%;width:24%}
+  .s-title .cut .hi{left:6%;top:4%;width:24%;rotate:-12deg}
   .s-title .cut{filter:none}
   .scene{opacity:1;transform:none;transition:none}
   .s-title .screen{align-items:center;text-align:center;justify-content:flex-start;padding:134px 20px 0;min-height:0}
   .s-title h1{font-size:clamp(88px,27vw,132px)}
-  .s-title .cut{position:relative;left:auto;right:auto;bottom:auto;transform:none;height:auto;width:90%;max-width:none;margin-top:64px;margin-bottom:-17%}
+  .s-title .cut{position:relative;left:auto;right:auto;bottom:auto;transform:none;height:auto;width:90%;max-width:none;margin-top:64px;margin-bottom:-8%}
   .screen{min-height:0}
 }
 .cat .tail{transform-box:view-box;transform-origin:44px 82px;animation:tail 3.6s ease-in-out infinite}
@@ -844,15 +844,20 @@ document.querySelectorAll(".clip>.thumb,.script,.reel,.s-game .monitor,.roles>di
 // title card: each click stacks another (bigger) pile of books, three at most
 {const t=document.querySelector(".s-title"),st=[...t.querySelectorAll(".stack")];let n=0;
  t.querySelector(".screen").addEventListener("click",()=>{if(n>=st.length)return;st[n++].classList.add("in");sfx.thud&&setTimeout(()=>sfx.thud(),reduce?0:330);if(n>=st.length)t.classList.add("full")})}
-// laptops: a light snap; only once you've stopped within the last sixth of the way to a scene does it settle into place
+// laptops: once you stop scrolling, glide (slowly) to the nearest scene; any new scroll cancels the glide
 if(matchMedia("(min-width:760px) and (hover:hover)").matches&&!reduce){
-  const frames=[...document.querySelectorAll(".scene,.endcard")];let idle,settling=false;
-  addEventListener("scroll",()=>{clearTimeout(idle);if(settling)return;idle=setTimeout(()=>{
+  document.documentElement.style.scrollBehavior="auto";
+  const frames=[...document.querySelectorAll(".scene,.endcard")];let idle,raf=0,gliding=false;
+  const stop=()=>{if(raf){cancelAnimationFrame(raf);raf=0}gliding=false};
+  const glide=dist=>{const y0=scrollY,t0=performance.now(),T=Math.min(1100,520+Math.abs(dist)*1.4);gliding=true;
+    const step=t=>{const k=Math.min(1,(t-t0)/T),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;scrollTo(0,y0+dist*e);raf=k<1?requestAnimationFrame(step):(gliding=false,0)};raf=requestAnimationFrame(step)};
+  ["wheel","touchstart","keydown","mousedown"].forEach(ev=>addEventListener(ev,stop,{passive:true}));
+  addEventListener("scroll",()=>{if(gliding)return;clearTimeout(idle);idle=setTimeout(()=>{
     if(document.body.classList.contains("intro"))return;
     const mid=innerHeight/2;let best=null;
-    for(const f of frames){if(f.hidden)continue;const r=f.getBoundingClientRect();const d=r.top+r.height/2-mid;if(!best||Math.abs(d)<Math.abs(best.d))best={d,h:r.height}}
-    if(best&&Math.abs(best.d)>4&&Math.abs(best.d)<best.h/6){settling=true;scrollBy({top:best.d,behavior:"smooth"});setTimeout(()=>settling=false,700)}
-  },180)},{passive:true})}
+    for(const f of frames){if(f.hidden)continue;const r=f.getBoundingClientRect();if(r.height>innerHeight*1.05&&r.top<mid&&r.bottom>mid)return;const d=r.top+r.height/2-mid;if(!best||Math.abs(d)<Math.abs(best))best=d}
+    if(best!==null&&Math.abs(best)>3)glide(best);
+  },160)},{passive:true})}
 window.movieGo=()=>{room.classList.add("gone");document.body.classList.remove("intro");dispatchEvent(new Event("filmstart"))};   // handy for testing
 })();
 </script>
