@@ -450,10 +450,11 @@ body.intro{overflow:hidden}
 @media (max-width:759px){.ticket .main b{font-size:20px;line-height:1.2}.m-br{display:block}.m-hide{display:none}.m-only{display:inline}}
 /* click the title card: each click piles more of the same skinny sketched books onto the desk stack (three times) */
 .s-title .screen{cursor:pointer}.s-title.full .screen{cursor:auto}
-.s-title .stacks{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:#C1C4A4;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;filter:url(#sk-c1);animation:skboil .9s infinite}
+.s-title .stacks{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;stroke:#B9BCA0;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;filter:url(#sk-c1) blur(.35px);animation:stack-boil .9s infinite}
+@keyframes stack-boil{0%{filter:url(#sk-c1) blur(.35px)}33%{filter:url(#sk-c2) blur(.35px)}66%{filter:url(#sk-c3) blur(.35px)}}
 .s-title .stack{opacity:0;visibility:hidden}
-.s-title .stack.in{visibility:visible;opacity:.55;animation:stack-drop .6s cubic-bezier(.3,1.35,.55,1)}
-@keyframes stack-drop{0%{opacity:0;transform:translateY(-90px)}55%{opacity:.55}100%{transform:none}}
+.s-title .stack.in{visibility:visible;opacity:.34;animation:stack-drop .6s cubic-bezier(.3,1.35,.55,1)}
+@keyframes stack-drop{0%{opacity:0;transform:translateY(-90px)}55%{opacity:.34}100%{transform:none}}
 @media (prefers-reduced-motion:reduce){.s-title .stack.in,.s-title .stacks{animation:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* the J's cap stroke runs both ways, and "Weng" is tipped back level (the font drifts downhill) */
@@ -856,7 +857,8 @@ if(matchMedia("(min-width:760px) and (hover:hover)").matches&&!reduce){
     if(document.body.classList.contains("intro"))return;
     let best=null,bf=0;
     for(const f of frames){if(f.hidden)continue;const r=f.getBoundingClientRect();const vis=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0));const frac=vis/Math.min(r.height,innerHeight);if(frac>bf){bf=frac;best=f}}
-    if(!best||best===home||bf<.5)return;
+    if(!best||best===home)return;
+    const up=frames.indexOf(best)<frames.indexOf(home);if(bf<(up?.85:.5))return;   // forward at half, but back only once it's nearly all on screen
     home=best;const r=best.getBoundingClientRect();
     if(r.height>innerHeight*1.05)return;   // tall slides: just arrive, don't force-centre
     const d=r.top+r.height/2-innerHeight/2;if(Math.abs(d)>3)glide(d);
