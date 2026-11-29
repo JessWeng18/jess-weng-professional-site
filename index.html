@@ -102,7 +102,7 @@ img{max-width:100%}
 .clap .rows .prod{position:relative;padding-left:82px}
 .lc-chalk{position:absolute;left:18px;top:50%;width:48px;height:48px;transform:translateY(-50%) rotate(-4deg);overflow:visible}
 .lc-boil{filter:url(#sk-c1);animation:skboil .9s infinite}
-@media (max-width:759px){.clap .rows .prod{padding-left:54px}.lc-chalk{left:12px;width:32px;height:32px}}
+@media (max-width:759px){.clap .rows .prod{padding-left:54px;display:flex;flex-direction:column;justify-content:center}.lc-chalk{left:12px;width:32px;height:32px}}
 @media (prefers-reduced-motion:reduce){.lc-boil{animation:none}}
 .clap .rows .full strong{line-height:1.3}
 .clap .rows small{display:block;font-size:12px;opacity:.55;margin-bottom:4px}
@@ -347,7 +347,10 @@ footer{padding:10px 0 60px;text-align:center;font:400 11px var(--f-mono);letter-
   .critters .lion .happy{animation:m-happy 18s ease-in-out infinite}.critters .lion .eye{animation:m-eye 18s ease-in-out infinite}
   .critters .roar{animation:m-roar 18s ease-out infinite}
   .screen{min-height:0;padding-block:56px}
-  body #room{--cam-w:92vw;--cam-b:10%}
+  body #room{--cam-w:58vw;--cam-b:12%}
+  #room .beam{width:88vw}
+  #room .inbeam{--mw:88vw}
+  #room .pool{width:90vw}
   .clap .rows strong{font-size:19px}
   .clap p{font-size:19px;padding:14px 16px}
   .clap .rows div{padding:12px 16px}
@@ -375,7 +378,7 @@ svg.cam .tag{fill:#F1E6D0;opacity:.45}
 #room.rolling .rec{fill:#FF3B30;animation:none;filter:drop-shadow(0 0 5px #FF3B30)}
 
 /* the light's pull cord: sways a little, yanks down when pulled, then the beam squeezes shut to the middle */
-.cord{position:absolute;top:0;left:calc(50% - 12px);width:120px;height:clamp(150px,calc(100% - var(--cam-b) - var(--cam-w)*.706 - var(--cam-w)*.2 - 30px),1600px);transform-origin:30px 0;animation:sway 4s ease-in-out infinite;overflow:visible}
+.cord{position:absolute;top:auto;bottom:min(calc(var(--cam-b) + var(--cam-w)*.906 + 30px),calc(100% - 110px));left:50%;translate:-25% 0;width:120px;height:330px;transform-origin:25% 0;animation:sway 4s ease-in-out infinite;overflow:visible}
 .cord .pull-lbl{stroke:#F1E6D0;stroke-width:2.3;opacity:.9}
 @keyframes sway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
 #room:hover .cord{animation-duration:1.6s}
@@ -441,6 +444,7 @@ body.intro{overflow:hidden}
 @keyframes skboilp{0%{filter:url(#sk-p1)}33%{filter:url(#sk-p2)}66%{filter:url(#sk-p3)}}
 .boil-off :is(.dd,.sk-frame){animation:none}
 @media (min-width:760px){.s-title h1{transform:translate(clamp(24px,5vw,72px),-58px)}}
+@media (max-width:759px){.m-br{display:block}.m-hide{display:none}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* the J's cap stroke runs both ways, and "Weng" is tipped back level (the font drifts downhill) */
 h1 .j{position:relative;display:inline-block}
@@ -572,7 +576,7 @@ h1 .w{display:inline-block}
     <p class="cap">Workshops &amp; talks</p>
     <button class="flip" id="flip" hidden aria-label="Show more talks"><span class="ear" aria-hidden="true"></span><span class="lbl">more talks &rarr;</span></button>
     <div class="tickets">
-      <div class="ticket pair"><span class="stub"><span>Nov<b>03 &amp; 09</b></span></span><span class="main"><small>Workshop series</small><b>Agent Memory</b><span class="parts"><a href="https://events.langchain.com/on-demand/64cd2752-8cf2-415f-8e64-791dc61e39ac" target="_blank" rel="noopener">101: Context Engineering&nbsp;&#8599;</a><a href="https://goldcast.ondemand.goldcast.io/on-demand/fd1ca72d-936d-49ef-99ef-dca8c67b6aeb" target="_blank" rel="noopener">102: Context Retrieval &amp; Storage&nbsp;&#8599;</a></span></span></div>
+      <div class="ticket pair"><span class="stub"><span>Nov<b>03 <span class="m-br">&amp; 09</span></b></span></span><span class="main"><small>Workshop series</small><b>Agent Memory</b><span class="parts"><a href="https://events.langchain.com/on-demand/64cd2752-8cf2-415f-8e64-791dc61e39ac" target="_blank" rel="noopener">101: Context Engineering&nbsp;&#8599;</a><a href="https://goldcast.ondemand.goldcast.io/on-demand/fd1ca72d-936d-49ef-99ef-dca8c67b6aeb" target="_blank" rel="noopener">102: Context Retrieval &amp; Storage&nbsp;&#8599;</a></span></span></div>
       <a class="ticket" href="https://maven.com/p/73db9b/beyond-simple-agents-building-with-lang-chain-deep-agents" target="_blank" rel="noopener"><span class="stub"><span>Oct<b>19</b></span></span><span class="main"><small>Invited talk</small><b>Global AI Builder Series</b></span></a>
       <a class="ticket" href="https://www.oreilly.com/live/expert-showcase-agent-memory.html" target="_blank" rel="noopener"><span class="stub"><span>Oct<b>13</b></span></span><span class="main"><small>Invited talk</small><b>O&rsquo;Reilly Expert Showcase: Agent Memory</b></span></a>
       <a class="ticket" href="https://events.langchain.com/on-demand/bac35c58-985f-449c-826d-d5a8474ce2fe" target="_blank" rel="noopener"><span class="stub"><span>Sep<b>17</b></span></span><span class="main"><small>Workshop</small><b>Agent Harnesses &amp; Deep Agents 101</b></span></a>
@@ -607,7 +611,7 @@ h1 .w{display:inline-block}
         <p class="blurb">I made a videogame that teaches you how to use LangChain&rsquo;s open source agent harness Deep Agents.</p>
         <ul class="game-menu">
           <li><a href="https://github.com/JessWeng18/out-of-context" target="_blank" rel="noopener">Play the game &#8599;</a></li>
-          <li><a href="https://x.com/jess_weng18/status/2125653978965016691" target="_blank" rel="noopener">My playthrough on X &#8599;</a></li>
+          <li><a href="https://x.com/jess_weng18/status/2125653978965016691" target="_blank" rel="noopener">Playthrough on X &#8599;</a></li>
           <li><a href="https://academy.langchain.com" target="_blank" rel="noopener">LangChain Academy &#8599;</a></li>
         </ul>
       </div>
@@ -619,7 +623,7 @@ h1 .w{display:inline-block}
 <section class="scene s-blogs" aria-label="Blogs">
   <div class="screen">
     <span class="slate">Scene 06</span><svg class="dd lg" style="left:6%;bottom:10%;width:170px" viewBox="0 0 170 34" aria-hidden="true"><path d="M10 9C50 8 90 9 124 9L150 17L124 25C90 25 50 26 10 25Z"/><path d="M124 9v16M10 9v16M18 9v16"/><path class="ht" d="M140 14l10 3-10 3"/></svg>
-    <p class="cap">The scripts (aka blogs)</p>
+    <p class="cap">The scripts <span class="m-br">(aka blogs)</span></p>
     <div class="pages">
       <a class="script" href="https://www.langchain.com/blog/context-engineering-starts-with-retrieval" target="_blank" rel="noopener"><span class="slug">Oct 23, 2026</span><span class="tt">Context Engineering Starts with Retrieval</span><span class="stamp">Final draft</span><span class="go">Read &rarr;</span></a>
       <a class="script" href="https://www.langchain.com/blog/context-engineering-deep-agents-remember" target="_blank" rel="noopener"><span class="slug">Oct 14, 2026</span><span class="tt">Context Engineering: How Deep Agents Remember</span><span class="stamp">Final draft</span><span class="go">Read &rarr;</span></a>
@@ -631,7 +635,7 @@ h1 .w{display:inline-block}
 <section class="scene s-bloop" id="bloopers" aria-label="Blooper reel">
   <div class="screen">
     <span class="slate">Scene 07</span>
-    <p class="cap">The blooper reel &middot; AI allegations</p>
+    <p class="cap">The blooper reel<span class="m-hide"> &middot;</span> <span class="m-br">AI allegations</span></p>
     <div class="reel" id="reel">
       <button class="bars" id="bars" aria-label="Play the blooper reel"><span class="cb"></span><span class="snow"></span><span class="play-lbl">&#9654; Play</span></button>
       <button class="take on" aria-label="Next take"><img src="photos/meme-ai-avatar.jpg" alt="YouTube comment: If she wasn't standing next to the man I would have thought she's an AI avatar lol"></button>
@@ -647,7 +651,7 @@ h1 .w{display:inline-block}
 <section class="scene s-bts" aria-label="Behind the scenes">
   <div class="screen">
     <span class="slate">Scene 08</span><svg class="dd lg" style="left:6%;top:14%;width:18px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v18M1 10h18M4 4l12 12M16 4L4 16" class="ht"/></svg><svg class="dd lg" style="left:10%;bottom:16%;width:14px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 1v18M1 10h18M4 4l12 12M16 4L4 16" class="ht"/></svg>
-    <p class="cap">Conference behind the scenes &middot; Interrupt NYC</p>
+    <p class="cap">Conference behind the scenes<span class="m-hide"> &middot; Interrupt NYC</span></p>
     <div class="sheet">
       <figure class="frame"><img src="photos/interrupt-nyc-venue.jpg" alt="The Interrupt NYC venue, Halo Twenty Eight" loading="lazy"><figcaption><span>14A</span><span>Halo Twenty Eight</span></figcaption></figure>
       <figure class="frame"><img src="photos/interrupt-nyc-workshop.jpg" alt="Walking through the Deep Agents harness" loading="lazy"><figcaption><span>15A</span><span></span></figcaption></figure>
