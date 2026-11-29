@@ -19,8 +19,6 @@
 /* laptops: each scene settles neatly in the middle of the screen. phones just scroll freely */
 .scene,.endcard{scroll-snap-align:center;scroll-margin-block:16px}
 @media (min-width:760px) and (hover:hover){html{scroll-behavior:smooth;scroll-snap-type:y mandatory}}
-/* phones: a gentle snap that only settles a scene once you stop near it, so it never fights your thumb */
-@media (max-width:759px){html{scroll-snap-type:y proximity}.scene,.endcard{scroll-snap-align:start;scroll-margin-top:14px}}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 var(--f-body);padding:0 16px}
 a{color:inherit}
 img{max-width:100%}
@@ -234,7 +232,9 @@ footer{padding:10px 0 60px;text-align:center;font:400 11px var(--f-mono);letter-
 
 /* blooper reel: one take at a time on a projector screen */
 .s-bloop .screen{background:#2C3A2C url(photos/bg-moss.jpg) center/cover;color:#EDE6DA;align-items:center}
-.reel{position:relative;width:min(100%,460px,58vh);aspect-ratio:1;display:grid}
+.reel{position:relative;--rw:min(100%,400px,52vh);width:var(--rw);aspect-ratio:1;min-height:0;height:auto;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+@supports (height:1cqw){.s-bloop .screen{container-type:inline-size}.reel{--rw:min(100cqw - 2*clamp(28px,5vw,64px),400px,52vh);height:var(--rw)}}
+.reel>*{min-height:0;height:100%}
 .take{grid-area:1/1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:0;border:0;background:none;cursor:pointer;opacity:0;transform:scale(.97);transition:opacity .5s,transform .5s;pointer-events:none}
 .take.on{opacity:1;transform:none;pointer-events:auto}
 .take img{max-width:100%;max-height:calc(100% - 10px);object-fit:contain;border:8px solid #F4EFE6;box-shadow:0 10px 30px rgb(0 0 0/.5)}
@@ -403,7 +403,7 @@ svg.cam{transition:transform 1.2s cubic-bezier(.5,0,.2,1),filter .6s}
 
 /* ---- the menu: a viewfinder overlay ---- */
 .endcard{position:relative;max-width:1100px;margin:0 auto 56px;height:min(88vh,760px);padding:clamp(14px,3vw,30px);border-radius:6px;background:radial-gradient(ellipse at center,rgb(10 14 19/.45),rgb(10 14 19/.9) 85%),linear-gradient(rgb(10 14 19/.58),rgb(10 14 19/.58)),url(photos/interrupt-nyc-stage.jpg) center 30%/cover,#0A0E13;overflow:hidden;color:#F2F4F6;box-shadow:0 14px 30px rgb(30 20 10/.18)}
-@media (max-width:759px){.endcard{height:620px}.reel{width:min(100%,460px)}}
+@media (max-width:759px){.endcard{height:620px}}
 .endcard::before{content:"";position:absolute;inset:0;background:inherit;filter:blur(3px);transform:scale(1.03);z-index:0}
 .endcard .vf{z-index:1}
 .endcard .menu-inner{text-shadow:0 2px 14px rgb(0 0 0/.6)}
@@ -578,7 +578,7 @@ h1 .w{display:inline-block}
     <p class="cap">Workshops &amp; talks</p>
     <button class="flip" id="flip" hidden aria-label="Show more talks"><span class="ear" aria-hidden="true"></span><span class="lbl">more talks &rarr;</span></button>
     <div class="tickets">
-      <div class="ticket pair"><span class="stub"><span>Nov<b>03 <span class="m-br">&amp; 09</span></b></span></span><span class="main"><small>Workshop series</small><b>Agent Memory</b><span class="parts"><a href="https://events.langchain.com/on-demand/64cd2752-8cf2-415f-8e64-791dc61e39ac" target="_blank" rel="noopener">101: Context Engineering&nbsp;&#8599;</a><a href="https://goldcast.ondemand.goldcast.io/on-demand/fd1ca72d-936d-49ef-99ef-dca8c67b6aeb" target="_blank" rel="noopener">102: Context Retrieval &amp; Storage&nbsp;&#8599;</a></span></span></div>
+      <div class="ticket pair"><span class="stub"><span>Nov<b>03<span class="m-hide"> &amp;</span> <span class="m-br">09</span></b></span></span><span class="main"><small>Workshop series</small><b>Agent Memory</b><span class="parts"><a href="https://events.langchain.com/on-demand/64cd2752-8cf2-415f-8e64-791dc61e39ac" target="_blank" rel="noopener">101: Context Engineering&nbsp;&#8599;</a><a href="https://goldcast.ondemand.goldcast.io/on-demand/fd1ca72d-936d-49ef-99ef-dca8c67b6aeb" target="_blank" rel="noopener">102: Context Retrieval &amp; Storage&nbsp;&#8599;</a></span></span></div>
       <a class="ticket" href="https://maven.com/p/73db9b/beyond-simple-agents-building-with-lang-chain-deep-agents" target="_blank" rel="noopener"><span class="stub"><span>Oct<b>19</b></span></span><span class="main"><small>Invited talk</small><b>Global AI Builder Series</b></span></a>
       <a class="ticket" href="https://www.oreilly.com/live/expert-showcase-agent-memory.html" target="_blank" rel="noopener"><span class="stub"><span>Oct<b>13</b></span></span><span class="main"><small>Invited talk</small><b>O&rsquo;Reilly Expert Showcase: Agent Memory</b></span></a>
       <a class="ticket" href="https://events.langchain.com/on-demand/bac35c58-985f-449c-826d-d5a8474ce2fe" target="_blank" rel="noopener"><span class="stub"><span>Sep<b>17</b></span></span><span class="main"><small>Workshop</small><b>Agent Harnesses &amp; Deep Agents 101</b></span></a>
@@ -668,7 +668,7 @@ h1 .w{display:inline-block}
   <div class="vf">
     <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
     <span class="osd rec-osd"><i></i> REC</span><span class="osd bat">JW-CAM &#9646;&#9646;&#9646;</span>
-    <span class="osd tc" id="tc">00:00:00:00</span><span class="osd sp">SP</span>
+    <span class="osd tc" id="tc">00:00:00:00</span>
     <div class="menu-inner">
       <p class="cap" style="color:#C9D2DA">That&rsquo;s a wrap</p>
       <h1><span class="j">J</span>ess <span class="w">Weng</span></h1>
