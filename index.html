@@ -844,19 +844,22 @@ document.querySelectorAll(".clip>.thumb,.script,.reel,.s-game .monitor,.roles>di
 // title card: each click stacks another (bigger) pile of books, three at most
 {const t=document.querySelector(".s-title"),st=[...t.querySelectorAll(".stack")];let n=0;
  t.querySelector(".screen").addEventListener("click",()=>{if(n>=st.length)return;st[n++].classList.add("in");sfx.thud&&setTimeout(()=>sfx.thud(),reduce?0:330);if(n>=st.length)t.classList.add("full")})}
-// laptops: once you stop scrolling, glide (slowly) to the nearest scene; any new scroll cancels the glide
+// laptops: once at least half of the next slide is on screen and you stop, glide (slowly) to it; otherwise stay put. Any new scroll cancels the glide
 if(matchMedia("(min-width:760px) and (hover:hover)").matches&&!reduce){
   document.documentElement.style.scrollBehavior="auto";
-  const frames=[...document.querySelectorAll(".scene,.endcard")];let idle,raf=0,gliding=false;
+  const frames=[...document.querySelectorAll(".scene,.endcard")];let idle,raf=0,gliding=false,home=frames[0];
   const stop=()=>{if(raf){cancelAnimationFrame(raf);raf=0}gliding=false};
   const glide=dist=>{const y0=scrollY,t0=performance.now(),T=Math.min(1100,520+Math.abs(dist)*1.4);gliding=true;
     const step=t=>{const k=Math.min(1,(t-t0)/T),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;scrollTo(0,y0+dist*e);raf=k<1?requestAnimationFrame(step):(gliding=false,0)};raf=requestAnimationFrame(step)};
   ["wheel","touchstart","keydown","mousedown"].forEach(ev=>addEventListener(ev,stop,{passive:true}));
   addEventListener("scroll",()=>{if(gliding)return;clearTimeout(idle);idle=setTimeout(()=>{
     if(document.body.classList.contains("intro"))return;
-    const mid=innerHeight/2;let best=null;
-    for(const f of frames){if(f.hidden)continue;const r=f.getBoundingClientRect();if(r.height>innerHeight*1.05&&r.top<mid&&r.bottom>mid)return;const d=r.top+r.height/2-mid;if(!best||Math.abs(d)<Math.abs(best))best=d}
-    if(best!==null&&Math.abs(best)>3)glide(best);
+    let best=null,bf=0;
+    for(const f of frames){if(f.hidden)continue;const r=f.getBoundingClientRect();const vis=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0));const frac=vis/Math.min(r.height,innerHeight);if(frac>bf){bf=frac;best=f}}
+    if(!best||best===home||bf<.5)return;
+    home=best;const r=best.getBoundingClientRect();
+    if(r.height>innerHeight*1.05)return;   // tall slides: just arrive, don't force-centre
+    const d=r.top+r.height/2-innerHeight/2;if(Math.abs(d)>3)glide(d);
   },160)},{passive:true})}
 window.movieGo=()=>{room.classList.add("gone");document.body.classList.remove("intro");dispatchEvent(new Event("filmstart"))};   // handy for testing
 })();
