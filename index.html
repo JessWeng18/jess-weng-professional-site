@@ -470,6 +470,7 @@ svg.cam{transition:transform 1.2s cubic-bezier(.5,0,.2,1),filter .6s}
 .p-story{transform:translateY(-100%);display:flex;align-items:center;justify-content:center;padding:70px 3vw 40px;overflow-y:auto;-webkit-overflow-scrolling:touch}
 #personal.panned .p-pan{transform:translateY(100%)}
 #personal.panned .p-story{transform:none}
+#personal .p-story2:not(:is(.panned2 *)),#personal .p-story3:not(:is(.panned3 *)){transform:translateY(-100%)!important;visibility:hidden}
 .story-row{display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.2vw,18px);margin:auto}
 .st{margin:0;opacity:0;transition:opacity .7s}
 .st-arrow{transition:opacity .5s}
@@ -522,6 +523,7 @@ svg.cam{transition:transform 1.2s cubic-bezier(.5,0,.2,1),filter .6s}
 .p-next svg{display:block;width:100%;height:auto;overflow:visible;stroke:#EDE3CC;stroke-width:2.6}
 .p-next path{stroke-dasharray:1;stroke-dashoffset:1}
 .p-next.on{opacity:1;pointer-events:auto}
+@media (max-width:759px){#personal .p-story2 .p-next{position:static;display:block;margin:34px 0 10px auto;align-self:flex-end}}
 #personal.panned .p-next{left:auto;right:calc(28px + env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px))}
 @media (max-width:759px){.p-next{left:auto;right:16px;bottom:calc(4% + min(78vw,360px)*.62);width:84px}}
 .p-next.on path{transition:stroke-dashoffset .6s ease-out;stroke-dashoffset:0}.p-next.on path:nth-child(2){transition-delay:.5s}
@@ -561,7 +563,8 @@ svg.cam{transition:transform 1.2s cubic-bezier(.5,0,.2,1),filter .6s}
 .st-yt .yt-h{font:600 11px var(--f-body);letter-spacing:.03em}
 .p-story2 .story-row{gap:clamp(8px,1.4vw,22px)}
 @media (min-width:760px){.p-story2 .story-row{align-items:flex-start}}
-@media (min-width:760px){.p-story2 .st-photo .ph{height:min(54vh,24vw,480px)}.p-story2 .st-yt .ph svg{height:min(38vh,15.5vw,350px)}.p-story2 .st-wide .ph{height:min(44vh,17.5vw,400px);width:auto}.p-story2 figcaption{width:clamp(150px,15vw,240px)!important;white-space:normal!important;font-size:clamp(16px,1.35vw,21px)}.p-story2 .st-yt figcaption,.p-story2 .st-wide figcaption{width:clamp(220px,21vw,340px)!important}.p-story2 .st-wide figcaption{width:auto!important;white-space:nowrap!important}.p-story2 .story-row{gap:clamp(28px,4vw,64px)}.story-title{width:min(80vw,620px)}}
+@media (min-width:760px){.p-story2 .st-photo .ph{height:min(54vh,24vw,480px)}.p-story2 .st-yt .ph svg{height:min(38vh,15.5vw,350px)}.p-story2 .st-wide .ph{height:min(44vh,17.5vw,400px);width:auto}.p-story2 figcaption{width:clamp(150px,15vw,240px)!important;white-space:normal!important;font-size:clamp(16px,1.35vw,21px)}.p-story2 .st-yt figcaption,.p-story2 .st-wide figcaption{width:clamp(220px,21vw,340px)!important}.p-story2 .st-wide figcaption{width:auto!important;white-space:nowrap!important}.p-story2 .story-row{gap:clamp(28px,4vw,64px)}
+@media (max-width:759px){#personal .p-story2 .story-row{gap:56px}#personal .p-story2 .st figcaption{margin-top:22px}}.story-title{width:min(80vw,620px)}}
 .st-comma{width:clamp(16px,1.8vw,26px)!important;align-self:center;margin-top:clamp(40px,5vw,80px)!important}
 .st-comma .cfill{fill:#F1E6D0;stroke:none;opacity:0;transition:opacity .5s}.st-comma.on .cfill{opacity:1}
 @media (max-width:759px){.st-comma{transform:none!important;width:22px!important}}
@@ -1048,7 +1051,7 @@ if(matchMedia("(hover:hover)").matches)choose.querySelectorAll(".potion").forEac
 // the personal scene: the pink potion pours into a cauldron, then you drag the ingredients in
 const pb=personal.querySelector(".p-bottle"),pc=personal.querySelector(".p-cauldron"),stream=personal.querySelector(".p-stream"),ings=[...personal.querySelectorAll(".ingr")];
 let pTimers=[];const later=(f,ms)=>pTimers.push(setTimeout(f,reduce?0:ms));
-function resetPersonal(){pTimers.forEach(clearTimeout);pTimers=[];nextFn=null;nextBtn.classList.remove("on");steps.forEach(st=>st.classList.remove("on","say"));story.scrollTop=0;story2.scrollTop=0;clearTimeout(factT);fact.classList.remove("on");personal.className="";pb.className="p-bottle";pb.removeAttribute("style");stream.setAttribute("class","p-stream");pc.className="p-cauldron";
+function resetPersonal(){pTimers.forEach(clearTimeout);pTimers=[];nextFn=null;nextBtn.classList.remove("on");if(nextBtn.parentElement!==personal)personal.append(nextBtn);steps.forEach(st=>st.classList.remove("on","say"));story.scrollTop=0;story2.scrollTop=0;clearTimeout(factT);fact.classList.remove("on");personal.className="";pb.className="p-bottle";pb.removeAttribute("style");stream.setAttribute("class","p-stream");pc.className="p-cauldron";
   ings.forEach(it=>{it.className="ingr";it.style.translate="";delete it.dataset.in})}
 function openPersonal(btn){
   resetPersonal();const r=btn.getBoundingClientRect(),tilt=getComputedStyle(btn.querySelector("svg")).transform;
@@ -1079,12 +1082,21 @@ function openPersonal(btn){
 personal.querySelector(".back-potions").addEventListener("click",()=>{resetPersonal();personal.hidden=true;showChoose()});
 const story=personal.querySelector(".p-story"),story2=personal.querySelector(".p-story2"),steps=[...personal.querySelectorAll(".st")];
 // scroll only the story's own column to bring a step into view (scrollIntoView would also nudge the whole scene in Safari)
+// slow, eased glide (about 2s) instead of the browser's quick smooth-scroll; a touch or wheel cancels it
+let glideRaf=0;["touchstart","wheel"].forEach(ev=>addEventListener(ev,()=>{cancelAnimationFrame(glideRaf);glideRaf=0},{passive:true}));
 function centreIn(box,el){if(box.scrollHeight<=box.clientHeight+4)return;const b=box.getBoundingClientRect(),r=el.getBoundingClientRect();
-  box.scrollTo({top:box.scrollTop+r.top-b.top-(b.height-r.height)/2,behavior:reduce?"auto":"smooth"});personal.scrollTop=0}
+  const from=box.scrollTop,to=Math.max(0,Math.min(box.scrollHeight-box.clientHeight,from+r.top-b.top-(b.height-r.height)/2)),d=to-from;personal.scrollTop=0;
+  if(reduce||Math.abs(d)<2){box.scrollTop=to;return}
+  const T=Math.min(2600,1400+Math.abs(d)*1.2),t0=performance.now();cancelAnimationFrame(glideRaf);
+  const step=t=>{const k=Math.min(1,(t-t0)/T),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;box.scrollTop=from+d*e;glideRaf=k<1?requestAnimationFrame(step):0};glideRaf=requestAnimationFrame(step)}
 personal.addEventListener("scroll",()=>{if(personal.scrollTop)personal.scrollTop=0});
 const nextBtn=personal.querySelector(".p-next");let nextFn=null;
-function showNext(fn){nextFn=fn;nextBtn.classList.add("on")}
-nextBtn.addEventListener("click",()=>{if(!nextFn)return;const f=nextFn;nextFn=null;nextBtn.classList.remove("on");f()});
+function showNext(fn){nextFn=fn;
+  // phones, random facts page: the arrow lives at the end of the list, so it only appears after scrolling past the ski photo
+  if(matchMedia("(max-width:759px)").matches&&personal.classList.contains("panned2")&&!personal.classList.contains("panned3"))story2.querySelector(".story-wrap").append(nextBtn);
+  else if(nextBtn.parentElement!==personal)personal.append(nextBtn);
+  nextBtn.classList.add("on")}
+nextBtn.addEventListener("click",()=>{if(!nextFn)return;const f=nextFn;nextFn=null;nextBtn.classList.remove("on");if(nextBtn.parentElement!==personal)personal.append(nextBtn);f()});
 function tellStory(){personal.classList.add("panned");
   // Taiwan, arrow, Thailand; then the two map captions in turn; then Brown and Columbia (their captions come with them)
   const [tw,a1,th,a2,br,a3,co]=steps,seq=[[tw,"on"],[a1,"on"],[th,"on"],[null,""],[tw,"say"],[th,"say"],[a2,"on"],[br,"on say"],[a3,"on"],[co,"on say"]];   // [null] = a beat after Thailand finishes drawing
