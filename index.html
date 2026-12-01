@@ -412,6 +412,8 @@ svg.cam{transition:transform 1.2s cubic-bezier(.5,0,.2,1),filter .6s}
 /* the dark backdrop is there at once (so nothing behind it flashes); only the bottles and words fade in */
 #choose>*{opacity:0;transition:opacity .8s}
 #choose.show>*{opacity:1}
+/* picking the pink potion: the title and the green bottle simply fade and stay faded (no inline-style flip-flop) */
+#choose.per-pick .choose-q,#choose.per-pick .potion.pro{opacity:0!important;visibility:hidden;transition:opacity .4s,visibility 0s .4s;pointer-events:none}
 #choose.leave{opacity:0}
 .choose-q{display:block;width:min(78vw,420px);height:auto;overflow:visible;stroke:#EDE3CC;stroke-width:2;opacity:.9}
 .potions{display:flex;gap:clamp(24px,8vw,120px);align-items:flex-end}
@@ -1040,7 +1042,7 @@ function roll(){
 }
 // the potion shelf: professional opens the film, personal opens its own page
 const choose=document.getElementById("choose"),personal=document.getElementById("personal");
-function showChoose(){choose.hidden=false;choose.classList.remove("leave");choose.querySelectorAll(".potion").forEach(p=>p.classList.remove("picked"));void choose.offsetWidth;setTimeout(()=>choose.classList.add("show"),20)}
+function showChoose(){choose.classList.remove("per-pick");choose.hidden=false;choose.classList.remove("leave");choose.querySelectorAll(".potion").forEach(p=>p.classList.remove("picked"));void choose.offsetWidth;setTimeout(()=>choose.classList.add("show"),20)}
 function startFilm(){document.body.classList.remove("intro");scrollTo(0,0);dispatchEvent(new Event("filmstart"))}
 choose.addEventListener("click",e=>{const b=e.target.closest(".potion");if(!b||choose.classList.contains("leave"))return;
   if(b.dataset.pick==="per"){sfx.magic();openPersonal(b);return}
@@ -1061,10 +1063,10 @@ function openPersonal(btn){
   // the moving copy takes over exactly where (and how tilted) the shelf bottle is, then glides straight off while the rest fades
   Object.assign(pb.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",transition:"none",transform:tilt==="none"?"":tilt});
   personal.classList.add("clear");personal.hidden=false;btn.style.visibility="hidden";
-  choose.querySelectorAll(".choose-q,.potion.pro").forEach(el=>{el.style.transition="opacity .5s";el.style.opacity=0});
+  choose.classList.add("per-pick");
   void pb.offsetWidth;pb.style.transition="";
   later(()=>personal.classList.add("stage"),200);
-  later(()=>{choose.hidden=true;personal.classList.remove("clear");btn.style.visibility="";choose.querySelectorAll(".choose-q,.potion.pro").forEach(el=>{el.style.opacity="";el.style.transition=""})},560);
+  later(()=>{choose.hidden=true;personal.classList.remove("clear");btn.style.visibility=""},560);
   later(()=>{pb.style.transform="";
     {   // float over to the cauldron's left, pouring position
       const c=pc.getBoundingClientRect(),W=Math.min(r.width*.72,c.width*.55),H=W*1.5,rimY=c.top+c.height*64/240;
