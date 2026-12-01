@@ -471,6 +471,8 @@ svg.cam{transition:transform 1.2s cubic-bezier(.5,0,.2,1),filter .6s}
 #personal.panned .p-pan{transform:translateY(100%)}
 #personal.panned .p-story{transform:none}
 #personal .p-story2:not(:is(.panned2 *)),#personal .p-story3:not(:is(.panned3 *)){transform:translateY(-100%)!important;visibility:hidden}
+/* phones: the last step slides sideways, following the arrow: facts move off to the left, the final page comes in from the right */
+@media (max-width:759px){#personal .p-story3:not(:is(.panned3 *)){transform:translateX(100%)!important}#personal.panned2.panned3 .p-story2{transform:translateX(-100%)!important}}
 .story-row{display:flex;align-items:center;justify-content:center;gap:clamp(6px,1.2vw,18px);margin:auto}
 .st{margin:0;opacity:0;transition:opacity .7s}
 .st-arrow{transition:opacity .5s}
