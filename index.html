@@ -17,7 +17,7 @@
 *{box-sizing:border-box}
 
 /* laptops: each scene settles neatly in the middle of the screen. phones just scroll freely */
-.scene,.endcard{scroll-snap-align:center;scroll-margin-block:16px}
+
 @media (min-width:760px) and (hover:hover){html{scroll-behavior:smooth}}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 18px/1.6 var(--f-body);padding:0 16px}
 a{color:inherit}
@@ -231,6 +231,7 @@ footer{padding:10px 0 60px;text-align:center;font:400 11px var(--f-mono);letter-
 
 
 /* blooper reel: one take at a time on a projector screen */
+.s-bloop .cap{margin-bottom:2.6rem}
 .s-bloop .screen{background:#2C3A2C url(photos/bg-moss.jpg) center/cover;color:#EDE6DA;align-items:center}
 .reel{position:relative;--rw:min(100%,400px,52vh);width:var(--rw);aspect-ratio:1;min-height:0;height:auto;display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr)}
 @supports (height:1cqw){.s-bloop .screen{container-type:inline-size}.reel{--rw:min(100cqw - 2*clamp(28px,5vw,64px),400px,52vh);height:var(--rw)}}
@@ -1187,24 +1188,6 @@ document.querySelectorAll(".clip>.thumb,.script,.reel,.s-game .monitor,.roles>di
 // title card: each click stacks another (bigger) pile of books, three at most
 {const t=document.querySelector(".s-title"),st=[...t.querySelectorAll(".stack")];let n=0;
  t.querySelector(".screen").addEventListener("click",()=>{if(n>=st.length)return;st[n++].classList.add("in");sfx.thud&&setTimeout(()=>sfx.thud(),reduce?0:330);if(n>=st.length)t.classList.add("full")})}
-// laptops: once at least half of the next slide is on screen and you stop, glide (slowly) to it; otherwise stay put. Any new scroll cancels the glide
-if(matchMedia("(min-width:760px) and (hover:hover)").matches&&!reduce){
-  document.documentElement.style.scrollBehavior="auto";
-  const frames=[...document.querySelectorAll(".scene,.endcard")];let idle,raf=0,gliding=false,home=frames[0];
-  const stop=()=>{if(raf){cancelAnimationFrame(raf);raf=0}gliding=false};
-  const glide=dist=>{const y0=scrollY,t0=performance.now(),T=Math.min(1100,520+Math.abs(dist)*1.4);gliding=true;
-    const step=t=>{const k=Math.min(1,(t-t0)/T),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;scrollTo(0,y0+dist*e);raf=k<1?requestAnimationFrame(step):(gliding=false,0)};raf=requestAnimationFrame(step)};
-  ["wheel","touchstart","keydown","mousedown"].forEach(ev=>addEventListener(ev,stop,{passive:true}));
-  addEventListener("scroll",()=>{if(gliding)return;clearTimeout(idle);idle=setTimeout(()=>{
-    if(document.body.classList.contains("intro"))return;
-    let best=null,bf=0;
-    for(const f of frames){if(f.hidden)continue;const r=f.getBoundingClientRect();const vis=Math.max(0,Math.min(r.bottom,innerHeight)-Math.max(r.top,0));const frac=vis/Math.min(r.height,innerHeight);if(frac>bf){bf=frac;best=f}}
-    if(!best||best===home)return;
-    const up=frames.indexOf(best)<frames.indexOf(home);if(bf<(up?.75:.5))return;   // forward at half, but back only once it's nearly all on screen
-    home=best;const r=best.getBoundingClientRect();
-    if(r.height>innerHeight*1.05)return;   // tall slides: just arrive, don't force-centre
-    const d=r.top+r.height/2-innerHeight/2;if(Math.abs(d)>3)glide(d);
-  },160)},{passive:true})}
 window.movieGo=()=>{room.classList.add("gone");document.body.classList.remove("intro");dispatchEvent(new Event("filmstart"))};   // handy for testing
 })();
 </script>
