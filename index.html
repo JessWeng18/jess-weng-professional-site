@@ -444,7 +444,7 @@ svg.cam{transition:transform 1.2s cubic-bezier(.5,0,.2,1),filter .6s}
 .p-bottle.drain .fill{transform:translateY(140px)}
 .p-bottle.gone{opacity:0}
 .p-stream{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.p-stream path{fill:none;stroke:#C98E9B;stroke-width:7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:.92}
+.p-stream path{fill:none;stroke:#C98E9B;stroke-width:7;stroke-linecap:round;stroke-dasharray:1 2;stroke-dashoffset:1.02;opacity:.92}
 .p-stream.on path{transition:stroke-dashoffset .45s ease-in;stroke-dashoffset:0}
 .p-stream.off path{transition:stroke-dashoffset .5s ease-out,opacity .5s;stroke-dashoffset:-1;opacity:0}
 .p-cauldron{position:absolute;left:50%;bottom:4%;width:min(60vw,400px,46vh);translate:-50% 0;opacity:0;transition:opacity .8s}
@@ -486,7 +486,7 @@ svg.cam{transition:transform 1.2s cubic-bezier(.5,0,.2,1),filter .6s}
 .st-map{justify-content:flex-start;align-self:flex-start;margin-top:calc((min(40vh,24vw,340px) - min(30vh,19vw,260px))/2)}.st-map .map{display:block}
 .st-map figcaption{justify-content:flex-start;min-height:6.5em}
 .st-map .map{height:min(46vh,24vw,430px);width:auto;overflow:visible;fill:none;stroke:#F1E6D0;stroke-width:2.6;stroke-linejoin:round}
-.st-map .map path,.st-arrow path,.st .phframe path{stroke-dasharray:1;stroke-dashoffset:1}
+.st-map .map path,.st-arrow path,.st .phframe path{stroke-dasharray:1 2;stroke-dashoffset:1.02}
 .st.on .map path{transition:stroke-dashoffset 1.3s ease-in-out;stroke-dashoffset:0}
 .st-map .place{width:150px;height:30px;overflow:visible;opacity:0;transition:opacity .6s .7s}
 .st.on .place{opacity:1}
@@ -525,7 +525,7 @@ svg.cam{transition:transform 1.2s cubic-bezier(.5,0,.2,1),filter .6s}
 /* "next" chalk arrow, bottom right: appears when a scene is done; click to pan on */
 .p-next{position:absolute;left:calc(50% + min(60vw,400px,46vh)/2 + 24px);bottom:calc(4% + min(60vw,400px,46vh)*.66);z-index:7;width:clamp(90px,10vw,140px);padding:8px;border:0;background:none;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s}
 .p-next svg{display:block;width:100%;height:auto;overflow:visible;stroke:#EDE3CC;stroke-width:2.6}
-.p-next path{stroke-dasharray:1;stroke-dashoffset:1}
+.p-next path{stroke-dasharray:1 2;stroke-dashoffset:1.02}
 .p-next.on{opacity:1;pointer-events:auto}
 @media (max-width:759px){#personal .p-story2 .p-next{position:static;display:block;margin:34px 0 10px auto;align-self:flex-end}}
 #personal.panned .p-next{left:auto;right:calc(28px + env(safe-area-inset-right,0px));bottom:calc(24px + env(safe-area-inset-bottom,0px))}
@@ -553,14 +553,14 @@ svg.cam{transition:transform 1.2s cubic-bezier(.5,0,.2,1),filter .6s}
 .socs{display:flex;gap:clamp(28px,5vw,56px)}
 .soc{display:block;width:clamp(56px,7vw,80px);color:#F1E6D0;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
 .soc svg{display:block;width:100%;height:auto;overflow:visible;stroke:currentColor;stroke-width:3}
-.soc path{stroke-dasharray:1;stroke-dashoffset:1}
+.soc path{stroke-dasharray:1 2;stroke-dashoffset:1.02}
 #personal.panned3 .soc path{transition:stroke-dashoffset 1s ease-out 2.4s;stroke-dashoffset:0}
 #personal.panned3 .soc:nth-child(2) path{transition-delay:2.8s}
 .soc:hover,.soc:focus-visible{transform:translateY(-4px) rotate(-3deg);color:#fff;outline:0}
 #personal.panned2 .p-story2{transform:none}
 .st-yt{display:flex;flex-direction:column;align-items:center}
 .st-yt .ph svg{display:block;height:min(40vh,24vw,340px);width:auto;overflow:visible;stroke:#F1E6D0;stroke-width:1.6}
-.st-yt path{stroke-dasharray:1;stroke-dashoffset:1}
+.st-yt path{stroke-dasharray:1 2;stroke-dashoffset:1.02}
 .st-yt.on path{transition:stroke-dashoffset 1.1s ease-in-out;stroke-dashoffset:0}
 .st-yt text{fill:#E8DCC4;stroke:none;opacity:0;transition:opacity .7s 1s}
 .st-yt.on text{opacity:1}
@@ -590,7 +590,7 @@ svg.cam{transition:transform 1.2s cubic-bezier(.5,0,.2,1),filter .6s}
 .fact{position:absolute;left:50%;bottom:104%;width:min(92vw,820px);translate:-50% 0;z-index:3;text-align:center;pointer-events:none;opacity:0;transform:translateY(16px);transition:opacity .6s,transform .9s cubic-bezier(.3,1.1,.4,1)}
 .fact.on{opacity:1;transform:none}
 .fact .wisp{display:block;width:72px;margin:0 auto 10px;overflow:visible;stroke:#EDE3CC;stroke-width:2.2;opacity:.75}
-.fact .wisp path{stroke-dasharray:1;stroke-dashoffset:1}
+.fact .wisp path{stroke-dasharray:1 2;stroke-dashoffset:1.02}
 .fact.on .wisp path{transition:stroke-dashoffset 1.1s ease-out;stroke-dashoffset:0}
 .fact.on .wisp path:nth-child(2){transition-delay:.15s}.fact.on .wisp path:nth-child(3){transition-delay:.3s}
 .fact p{margin:0;font:500 clamp(18px,2vw,23px)/1.35 var(--f-body);color:#F1E6D0;text-shadow:0 2px 14px rgb(0 0 0/.7)}
