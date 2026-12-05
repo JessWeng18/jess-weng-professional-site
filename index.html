@@ -644,7 +644,7 @@ svg.cam{transition:transform 1.2s cubic-bezier(.5,0,.2,1),filter .6s}
 .back-potions{position:absolute;left:18px;top:calc(16px + env(safe-area-inset-top,0px));z-index:6}
 @media (max-width:759px){.ingr{width:clamp(64px,22vw,110px)}.ingr:nth-child(odd){left:22%}.ingr:nth-child(even){left:78%}.ingr:nth-child(1),.ingr:nth-child(2){top:17%}.ingr:nth-child(3),.ingr:nth-child(4){top:35%}.ingr:nth-child(5){left:50%;top:26%}.p-cauldron{width:min(78vw,360px)}.p-sub{top:9%}}
 @media (min-width:760px){.fact p{white-space:nowrap}}
-@media (prefers-reduced-motion:reduce){.p-bottle,.p-bottle .fill,.ingr,.p-me,.cauldron .brew{transition:none}.ingr-in,.cauldron .fire{animation:none}}
+@media (prefers-reduced-motion:reduce){.p-bottle,.p-bottle .fill,.ingr,.cauldron .brew{transition:none}.p-bottle{transition:opacity .6s}.p-me{transition:opacity .9s}.ingr-in,.cauldron .fire{animation:none}}
 .back-potions{font:700 13px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;background:none;border:1px solid #6B5F52;color:#E8DCC4;padding:10px 18px;border-radius:999px;cursor:pointer}
 .back-potions:hover{border-color:#E8DCC4}
 @media (prefers-reduced-motion:reduce){#choose,#personal,.potion{transition:none}.potion .surface,.potion .bub{animation:none}}
@@ -1081,6 +1081,8 @@ function openPersonal(btn){
   void pb.offsetWidth;pb.style.transition="";
   later(()=>personal.classList.add("stage"),200);
   later(()=>{choose.hidden=true;personal.classList.remove("clear");btn.style.visibility=""},560);
+  // reduced motion: the bottle doesn't fly or tilt; it fades out as the cauldron fills, then a beat before play
+  if(reduce){pace(()=>{pb.classList.add("gone");pc.classList.add("filled")},300);pace(()=>personal.classList.add("play"),1300);return}
   later(()=>{pb.style.transform="";
     {   // float over to the cauldron's left, pouring position
       const c=pc.getBoundingClientRect(),W=Math.min(r.width*.72,c.width*.55),H=W*1.5,rimY=c.top+c.height*64/240;
@@ -1141,7 +1143,7 @@ ings.forEach(it=>{let sx,sy,dragging=false;
       const [cx,cy]=getComputedStyle(it).translate.split(" ");
       it.style.translate=`calc(${cx} + ${tx}px) calc(${cy||"0px"} + ${ty}px)`;it.classList.add("sunk");it.dataset.in=1;
       setTimeout(()=>{pc.classList.remove("splash");void pc.offsetWidth;pc.classList.add("splash");sfx.bubbles();showFact(it.dataset.fact)},300);
-      if(ings.every(i=>i.dataset.in))later(()=>{fact.classList.remove("on");pc.classList.add("brewed");personal.classList.add("done");sfx.chime&&sfx.chime();later(()=>showNext(tellStory),3000)},2600);
+      if(ings.every(i=>i.dataset.in))pace(()=>{fact.classList.remove("on");pc.classList.add("brewed");personal.classList.add("done");sfx.chime&&sfx.chime();pace(()=>showNext(tellStory),3000)},2600);
     }else{it.classList.add("back");it.style.translate=""}};
   it.addEventListener("pointerup",drop);it.addEventListener("pointercancel",drop)});
 if(reduce)document.getElementById("boil")?.remove();   // hand-drawn "line boil" on the camcorder, off for reduced motion
