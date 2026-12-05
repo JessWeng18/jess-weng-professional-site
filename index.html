@@ -1068,6 +1068,8 @@ if(matchMedia("(hover:hover)").matches)choose.querySelectorAll(".potion").forEac
 // the personal scene: the pink potion pours into a cauldron, then you drag the ingredients in
 const pb=personal.querySelector(".p-bottle"),pc=personal.querySelector(".p-cauldron"),stream=personal.querySelector(".p-stream"),ings=[...personal.querySelectorAll(".ingr")];
 let pTimers=[];const later=(f,ms)=>pTimers.push(setTimeout(f,reduce?0:ms));
+// the story pages keep their pacing even with reduced motion (steps still appear one at a time, just without animating)
+const pace=(f,ms)=>pTimers.push(setTimeout(f,ms));
 function resetPersonal(){pTimers.forEach(clearTimeout);pTimers=[];nextFn=null;nextBtn.classList.remove("on");if(nextBtn.parentElement!==personal)personal.append(nextBtn);steps.forEach(st=>st.classList.remove("on","say"));story.scrollTop=0;story2.scrollTop=0;clearTimeout(factT);fact.classList.remove("on");personal.className="";pb.className="p-bottle";pb.removeAttribute("style");stream.setAttribute("class","p-stream");pc.className="p-cauldron";
   ings.forEach(it=>{it.className="ingr";it.style.translate="";delete it.dataset.in})}
 function openPersonal(btn){
@@ -1118,12 +1120,12 @@ function tellStory(){personal.classList.add("panned");
   // Taiwan, arrow, Thailand; then the two map captions in turn; then Brown and Columbia (their captions come with them)
   const [tw,a1,th,a2,br,a3,co]=steps,seq=[[tw,"on"],[a1,"on"],[th,"on"],[null,""],[tw,"say"],[th,"say"],[a2,"on"],[br,"on say"],[a3,"on"],[co,"on say"]];   // [null] = a beat after Thailand finishes drawing
   const mob=matchMedia("(max-width:759px)").matches;   // phones: no step-by-step scrolling; one pan down to the second pair
-  seq.forEach(([st,c],k)=>st&&later(()=>{st.classList.add(...c.split(" "));if(!mob)centreIn(story,st);else if(st===a2)setTimeout(()=>centreIn(story,co),250)},1900+k*1150));
+  seq.forEach(([st,c],k)=>st&&pace(()=>{st.classList.add(...c.split(" "));if(!mob)centreIn(story,st);else if(st===a2)setTimeout(()=>centreIn(story,co),250)},1900+k*1150));
   // then pan again to the fun facts
-  later(()=>showNext(page2),1900+seq.length*1150+1200)}
+  pace(()=>showNext(page2),1900+seq.length*1150+1200)}
 function page2(){personal.classList.add("panned2");const st2=[...story2.querySelectorAll(".st")];
-  st2.forEach((st,k)=>later(()=>{st.classList.add("on","say")},1900+k*1150));   // no auto-scroll here: scroll freely
-  later(()=>showNext(()=>personal.classList.add("panned3")),1900+st2.length*1150+1200)}
+  st2.forEach((st,k)=>pace(()=>{st.classList.add("on","say")},1900+k*1150));   // no auto-scroll here: scroll freely
+  pace(()=>showNext(()=>personal.classList.add("panned3")),1900+st2.length*1150+1200)}
 const fact=personal.querySelector(".fact");let factT;
 function showFact(t){clearTimeout(factT);fact.classList.remove("on");void fact.offsetWidth;fact.querySelector("p").textContent=t;
   setTimeout(()=>fact.classList.add("on"),40);factT=setTimeout(()=>fact.classList.remove("on"),5000)}
