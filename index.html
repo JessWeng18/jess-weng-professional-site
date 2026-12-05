@@ -644,7 +644,7 @@ svg.cam{transition:transform 1.2s cubic-bezier(.5,0,.2,1),filter .6s}
 .back-potions{position:absolute;left:18px;top:calc(16px + env(safe-area-inset-top,0px));z-index:6}
 @media (max-width:759px){.ingr{width:clamp(64px,22vw,110px)}.ingr:nth-child(odd){left:22%}.ingr:nth-child(even){left:78%}.ingr:nth-child(1),.ingr:nth-child(2){top:17%}.ingr:nth-child(3),.ingr:nth-child(4){top:35%}.ingr:nth-child(5){left:50%;top:26%}.p-cauldron{width:min(78vw,360px)}.p-sub{top:9%}}
 @media (min-width:760px){.fact p{white-space:nowrap}}
-@media (prefers-reduced-motion:reduce){.p-bottle,.p-bottle .fill,.ingr,.cauldron .brew{transition:none}.p-bottle{transition:opacity .6s}.p-me{transition:opacity .9s}.ingr-in,.cauldron .fire{animation:none}}
+@media (prefers-reduced-motion:reduce){.ingr{transition:none}.p-me{transition:opacity .9s}.ingr-in,.cauldron .fire{animation:none}}
 .back-potions{font:700 13px var(--f-mono);letter-spacing:.14em;text-transform:uppercase;background:none;border:1px solid #6B5F52;color:#E8DCC4;padding:10px 18px;border-radius:999px;cursor:pointer}
 .back-potions:hover{border-color:#E8DCC4}
 @media (prefers-reduced-motion:reduce){#choose,#personal,.potion{transition:none}.potion .surface,.potion .bub{animation:none}}
@@ -681,7 +681,7 @@ svg.cam{transition:transform 1.2s cubic-bezier(.5,0,.2,1),filter .6s}
 
 body.intro{overflow:hidden}
 #film{padding-top:40px}
-@media (prefers-reduced-motion:reduce){#room,#menu,svg.cam{transition:none}.beam,.rec,.rec-osd i,.cord{animation:none!important}}
+@media (prefers-reduced-motion:reduce){#room,#menu,svg.cam{transition:none}.beam,.rec,.rec-osd i{animation:none!important}}
 
 /* sketch layer: hand-drawn doodles + outlines that "boil" by swapping between three wobble filters */
 .s-title{--sk:#EADFC4}.s-role{--sk:#5A4E44}.s-talks{--sk:#F3EBD8}.s-shorts{--sk:#EDE6DA}.s-blogs{--sk:#3A3430}.s-game{--sk:#EBD3C8}.s-bloop{--sk:#E9DFCC}.s-bts{--sk:#E2D3A6}.s-post{--sk:#CFC4B2}
@@ -1081,22 +1081,20 @@ function openPersonal(btn){
   void pb.offsetWidth;pb.style.transition="";
   later(()=>personal.classList.add("stage"),200);
   later(()=>{choose.hidden=true;personal.classList.remove("clear");btn.style.visibility=""},560);
-  // reduced motion: the bottle doesn't fly or tilt; it fades out as the cauldron fills, then a beat before play
-  if(reduce){pace(()=>{pb.classList.add("gone");pc.classList.add("filled")},300);pace(()=>personal.classList.add("play"),1300);return}
-  later(()=>{pb.style.transform="";
+  pace(()=>{pb.style.transform="";
     {   // float over to the cauldron's left, pouring position
       const c=pc.getBoundingClientRect(),W=Math.min(r.width*.72,c.width*.55),H=W*1.5,rimY=c.top+c.height*64/240;
       const mx=c.left+c.width*.5-c.width*.06,my=rimY-Math.max(40,c.height*.22);
       const ox=mx-.312*H,oy=my-.166*H;
       Object.assign(pb.style,{left:ox-W/2+"px",top:oy-.6*H+"px",width:W+"px"});
-      later(()=>pb.classList.add("uncork"),950);
-      later(()=>pb.classList.add("tilt"),1350);
-      later(()=>{const sx=mx,sy=my,ex=c.left+c.width*.5,ey=rimY+4;
+      pace(()=>pb.classList.add("uncork"),950);
+      pace(()=>pb.classList.add("tilt"),1350);
+      pace(()=>{const sx=mx,sy=my,ex=c.left+c.width*.5,ey=rimY+4;
         stream.setAttribute("viewBox",`0 0 ${innerWidth} ${innerHeight}`);
         stream.querySelector("path").setAttribute("d",`M${sx} ${sy}Q${sx+6} ${(sy+ey)/2} ${ex} ${ey}`);
         stream.classList.add("on");pb.classList.add("drain");pc.classList.add("filled");sfx.pour&&sfx.pour()},2050);
-      later(()=>{stream.classList.remove("on");stream.classList.add("off");pb.classList.remove("tilt");pb.classList.add("gone")},3700);
-      later(()=>personal.classList.add("play"),4300);
+      pace(()=>{stream.classList.remove("on");stream.classList.add("off");pb.classList.remove("tilt");pb.classList.add("gone")},3700);
+      pace(()=>personal.classList.add("play"),4300);
     }
   },30);
 }
