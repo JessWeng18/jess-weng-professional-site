@@ -1070,7 +1070,14 @@ const pb=personal.querySelector(".p-bottle"),pc=personal.querySelector(".p-cauld
 let pTimers=[];const later=(f,ms)=>pTimers.push(setTimeout(f,reduce?0:ms));
 // the story pages keep their pacing even with reduced motion (steps still appear one at a time, just without animating)
 const pace=(f,ms)=>pTimers.push(setTimeout(f,ms));
-function resetPersonal(){pTimers.forEach(clearTimeout);pTimers=[];nextFn=null;nextBtn.classList.remove("on");if(nextBtn.parentElement!==personal)personal.append(nextBtn);steps.forEach(st=>st.classList.remove("on","say"));story.scrollTop=0;story2.scrollTop=0;clearTimeout(factT);fact.classList.remove("on");personal.className="";pb.className="p-bottle";pb.removeAttribute("style");stream.setAttribute("class","p-stream");pc.className="p-cauldron";
+// story steps run as a chain: each waits its gap after the previous one actually ran, then for the page to be visible and a frame to be drawn,
+// so a slow phone or a trip to another app pauses the story instead of letting queued steps fire back to back
+let storyGen=0;
+function whenShown(f){const go=()=>requestAnimationFrame(()=>requestAnimationFrame(f));
+  if(!document.hidden)return go();const v=()=>{if(document.hidden)return;removeEventListener("visibilitychange",v);go()};addEventListener("visibilitychange",v)}
+function chain(list){const g=storyGen;let i=0;const next=()=>{if(g!==storyGen||i>=list.length)return;const [gap,f]=list[i++];
+  pace(()=>whenShown(()=>{if(g!==storyGen)return;f();next()}),gap)};next()}
+function resetPersonal(){storyGen++;pTimers.forEach(clearTimeout);pTimers=[];nextFn=null;nextBtn.classList.remove("on");if(nextBtn.parentElement!==personal)personal.append(nextBtn);steps.forEach(st=>st.classList.remove("on","say"));story.scrollTop=0;story2.scrollTop=0;clearTimeout(factT);fact.classList.remove("on");personal.className="";pb.className="p-bottle";pb.removeAttribute("style");stream.setAttribute("class","p-stream");pc.className="p-cauldron";
   ings.forEach(it=>{it.className="ingr";it.style.translate="";delete it.dataset.in})}
 function openPersonal(btn){
   resetPersonal();const r=btn.getBoundingClientRect(),tilt=getComputedStyle(btn.querySelector("svg")).transform;
@@ -1120,12 +1127,11 @@ function tellStory(){personal.classList.add("panned");
   // Taiwan, arrow, Thailand; then the two map captions in turn; then Brown and Columbia (their captions come with them)
   const [tw,a1,th,a2,br,a3,co]=steps,seq=[[tw,"on"],[a1,"on"],[th,"on"],[null,""],[tw,"say"],[th,"say"],[a2,"on"],[br,"on say"],[a3,"on"],[co,"on say"]];   // [null] = a beat after Thailand finishes drawing
   const mob=matchMedia("(max-width:759px)").matches;   // phones: no step-by-step scrolling; one pan down to the second pair
-  seq.forEach(([st,c],k)=>st&&pace(()=>{st.classList.add(...c.split(" "));if(!mob)centreIn(story,st);else if(st===a2)setTimeout(()=>centreIn(story,co),250)},1900+k*1150));
-  // then pan again to the fun facts
-  pace(()=>showNext(page2),1900+seq.length*1150+1200)}
+  chain([...seq.map(([st,c],k)=>[k?1150:1900,()=>{if(!st)return;st.classList.add(...c.split(" "));if(!mob)centreIn(story,st);else if(st===a2)setTimeout(()=>centreIn(story,co),250)}]),
+    [2350,()=>showNext(page2)]])}   // then pan again to the fun facts
 function page2(){personal.classList.add("panned2");const st2=[...story2.querySelectorAll(".st")];
-  st2.forEach((st,k)=>pace(()=>{st.classList.add("on","say")},1900+k*1150));   // no auto-scroll here: scroll freely
-  pace(()=>showNext(()=>personal.classList.add("panned3")),1900+st2.length*1150+1200)}
+  chain([...st2.map((st,k)=>[k?1150:1900,()=>st.classList.add("on","say")]),   // no auto-scroll here: scroll freely
+    [2350,()=>showNext(()=>personal.classList.add("panned3"))]])}
 const fact=personal.querySelector(".fact");let factT;
 function showFact(t){clearTimeout(factT);fact.classList.remove("on");void fact.offsetWidth;fact.querySelector("p").textContent=t;
   setTimeout(()=>fact.classList.add("on"),40);factT=setTimeout(()=>fact.classList.remove("on"),5000)}
